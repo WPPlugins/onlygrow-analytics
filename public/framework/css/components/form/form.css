@@ -1,0 +1,38 @@
+.og-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-form-gap);
+  max-width: 640px;
+}
+.og-form-full { max-width: none; }
+.og-form.og-form-filling input.og-switch[type="checkbox"],
+.og-form.og-form-filling input.og-switch[type="checkbox"]::before { transition: none; }
+.og-form > * + * {
+  border-top: var(--og-form-sep-w) solid var(--og-form-sep-color);
+  padding-top: var(--og-form-sep-space);
+}
+
+.og-form .og-view,
+.og-form .og-fields-from,
+.og-form .og-section.is-open > .og-section-body,
+.og-form .og-checklist-opts:not(:empty) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--og-form-gap);
+}
+
+.og-group { display: flex; flex-direction: column; gap: var(--og-space-sm); }
+.og-group-label { font-size: 13px; font-weight: 600; color: var(--og-fg); }
+
+.og-form { --_err: color-mix(in oklch, var(--og-error) 65%, var(--og-ink)); }
+.og-required { color: var(--_err); }
+
+.og-field.og-invalid .og-input,
+.og-field.og-invalid .og-select { border-color: var(--_err); }
+.og-field.og-invalid .og-field-label { color: var(--_err); }
+.og-field.og-invalid .og-radio-group {
+  border: 1px solid var(--_err);
+  border-radius: var(--og-radius);
+  padding: var(--og-space-sm);
+}
+.og-field-error { color: var(--_err); font-size: 12px; margin-top: 0px; }

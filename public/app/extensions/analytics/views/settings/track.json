@@ -1,0 +1,85 @@
+{
+    "id": "track",
+    "title": "{{analytics.settings.track.title}}",
+    "keepAlive": true,
+    "scripts": [
+        "extensions/analytics/assets/js/lib/api.js",
+        "extensions/analytics/assets/js/settings/track.js"
+    ],
+    "children": [
+        {
+            "type": "form",
+            "id": "oga-track",
+            "load": "ogAnalyticsTrack.load",
+            "onSubmit": "ogAnalyticsTrack.save",
+            "fields": [
+                {
+                    "type": "section",
+                    "id": "oga-track-counting",
+                    "alwaysOpen": true,
+                    "title": "{{analytics.settings.track.grp_counting}}",
+                    "desc": "{{analytics.settings.track.grp_counting_desc}}",
+                    "children": [
+                        {
+                            "type": "checkbox",
+                            "name": "ghost_mode",
+                            "switch": true,
+                            "desc": "{{analytics.settings.track.ghost_title}} — {{analytics.settings.track.ghost}}",
+                            "hint": "{{analytics.settings.track.ghost_hint}}",
+                            "inline": true
+                        },
+                        {
+                            "type": "checkbox",
+                            "name": "tracking_paused",
+                            "switch": true,
+                            "hint": "{{analytics.settings.track.paused_hint}}",
+                            "inline": true,
+                            "desc": "{{analytics.settings.track.paused}}"
+                        }
+                    ]
+                },
+                {
+                    "type": "section",
+                    "id": "oga-track-recog",
+                    "alwaysOpen": true,
+                    "title": "{{analytics.settings.track.recog_title}}",
+                    "desc": "{{analytics.settings.track.grp_recog_desc}}",
+                    "children": [
+                        {
+                            "type": "select",
+                            "name": "visitor_mode",
+                            "options": [
+                                {
+                                    "value": "storage",
+                                    "label": "{{analytics.settings.track.recog_storage}}"
+                                },
+                                {
+                                    "value": "fingerprint",
+                                    "label": "{{analytics.settings.track.recog_fingerprint}}"
+                                },
+                                {
+                                    "value": "none",
+                                    "label": "{{analytics.settings.track.recog_none}}"
+                                }
+                            ],
+                            "hint": "<span data-oga-recog-hint>{{analytics.settings.track.recog_storage_desc}}</span>",
+                            "row": true,
+                            "desc": "{{analytics.settings.track.recog_desc}}"
+                        }
+                    ]
+                },
+                {
+                    "type": "toolbar",
+                    "right": [
+                        {
+                            "type": "button",
+                            "label": "{{analytics.settings.track.save}}",
+                            "variant": "primary",
+                            "submit": true
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

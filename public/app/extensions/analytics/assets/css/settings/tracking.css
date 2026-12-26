@@ -1,0 +1,14 @@
+.og-analytics-app {
+  .og-group--oga-ips .og-cols { --og-grid-gap: var(--og-space-sm); }
+}
+
+.og-analytics-app :is(.og-form--oga-tracking, .og-form--oga-wp-admin) .og-checklist-from:not(.og-checklist-switch) {
+  margin: 0;
+  & .og-checklist-item { border: 0; background: none; padding: 0; margin: 0 0 6px; }
+  & .og-checklist-item:last-child { margin-bottom: 0; }
+  & .og-checklist-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--og-space-sm); }
+  & .og-checklist-head input { margin: 0; }
+  & .og-checklist-info { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: var(--og-space-sm); }
+  & .og-checklist-title { font-weight: inherit; }
+  & .og-checklist-desc { margin: 0; color: var(--og-muted); font-size: calc(var(--og-fs) - var(--og-1)); }
+}

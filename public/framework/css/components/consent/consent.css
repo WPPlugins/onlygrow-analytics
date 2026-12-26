@@ -1,0 +1,26 @@
+.og-consent {
+  margin: 0 0 16px; padding: 22px 24px; text-align: center;
+  background: var(--og-card-bg); border: 1px solid var(--og-border); border-radius: var(--og-radius, 8px);
+  & .og-consent-title { margin: 0 0 6px; font-size: 1.05em; }
+  & .og-consent-text { margin: 0 auto 8px; max-width: 560px; color: var(--og-muted); line-height: 1.55; }
+  & .og-consent-more { margin: 0 auto 16px; max-width: 560px; font-size: .9em; color: var(--og-muted); }
+  & .og-consent-more > summary { width: max-content; margin: 0 auto; cursor: pointer; color: var(--og-primary); }
+  & .og-consent-more p { margin: 8px 0 0; text-align: left; line-height: 1.55; }
+  & .og-consent-more ul { margin: 4px 0 0; padding-left: 18px; text-align: left; line-height: 1.55; }
+  & .og-consent-thanks { margin: 0; color: var(--og-fg); }
+  & .og-consent-benefits { margin: 0 auto 16px; max-width: 560px; padding: 10px 14px; text-align: left; font-size: .9em;
+    background: #fff8e6; border: 1px solid #f3dfa6; border-radius: 6px; color: #4a3b12; }
+  & .og-consent-benefits strong { display: block; margin: 0 0 4px; }
+  & .og-consent-benefits ul { margin: 0; padding-left: 18px; line-height: 1.5; }
+  &.is-done { padding: 14px 24px; }
+  & .og-consent-focus, & .og-consent-focus:hover { box-shadow: 0 0 0 1px #fff, 0 0 0 3px var(--wp-admin-theme-color, var(--og-primary, #2271b1)); outline: none; }
+}
+
+.og-consent-bar .og-consent-bar-more { white-space: nowrap; color: var(--og-muted, #646970); text-decoration: underline; text-underline-offset: 2px; }
+.og-consent-bar .og-consent-bar-more:hover, .og-consent-bar .og-consent-bar-more:focus { color: var(--og-fg, #1e1e1e); }
+.og-consent-bar .og-consent-bar-body { max-width: 680px; padding: 2px 0 6px; }
+.og-consent-bar .og-consent-bar-body > p { margin: 6px 0 2px; }
+.og-consent-bar .og-consent-bar-body > ul { margin: 0 0 4px; padding-left: 18px; list-style: disc; }
+.og-consent-bar .og-consent-benefits { margin: 8px 0 4px; padding: 10px 14px; background: #fff8e6; border: 1px solid #f3dfa6; border-radius: 6px; color: #4a3b12; }
+.og-consent-bar .og-consent-benefits strong { display: block; margin: 0 0 4px; }
+.og-consent-bar .og-consent-benefits ul { margin: 0; padding-left: 18px; list-style: disc; line-height: 1.5; }

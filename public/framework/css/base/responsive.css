@@ -1,0 +1,23 @@
+
+@media (min-width: 1025px)                        { .og-hide-desktop { display: none !important; } }
+@media (min-width: 769px) and (max-width: 1024px) { .og-hide-tablet  { display: none !important; } }
+@media (min-width: 401px) and (max-width: 768px)  { .og-hide-mobile  { display: none !important; } }
+@media (max-width: 400px)                         { .og-hide-mini    { display: none !important; } }
+
+@media (max-width: 1024px)                        { .og-only-desktop { display: none !important; } }
+@media (min-width: 1025px)                        { .og-only-tablet  { display: none !important; } }
+@media (max-width: 768px)                         { .og-only-tablet  { display: none !important; } }
+@media (min-width: 769px)                         { .og-only-mobile  { display: none !important; } }
+@media (max-width: 400px)                         { .og-only-mobile  { display: none !important; } }
+@media (min-width: 401px)                         { .og-only-mini    { display: none !important; } }
+
+.og-pad { padding: var(--og-pad-desktop, var(--og-pad-tablet, var(--og-pad-mobile, var(--og-pad-mini, 0)))); }
+
+.og-desktop-p-0{--og-pad-desktop:0} .og-desktop-p-1{--og-pad-desktop:var(--og-space-sm)} .og-desktop-p-2{--og-pad-desktop:var(--og-space-md)} .og-desktop-p-3{--og-pad-desktop:var(--og-space-lg)} .og-desktop-p-4{--og-pad-desktop:var(--og-space-xl)}
+.og-tablet-p-0 {--og-pad-tablet:0} .og-tablet-p-1 {--og-pad-tablet:var(--og-space-sm)} .og-tablet-p-2 {--og-pad-tablet:var(--og-space-md)} .og-tablet-p-3 {--og-pad-tablet:var(--og-space-lg)} .og-tablet-p-4 {--og-pad-tablet:var(--og-space-xl)}
+.og-mobile-p-0 {--og-pad-mobile:0} .og-mobile-p-1 {--og-pad-mobile:var(--og-space-sm)} .og-mobile-p-2 {--og-pad-mobile:var(--og-space-md)} .og-mobile-p-3 {--og-pad-mobile:var(--og-space-lg)} .og-mobile-p-4 {--og-pad-mobile:var(--og-space-xl)}
+.og-mini-p-0   {--og-pad-mini:0} .og-mini-p-1   {--og-pad-mini:var(--og-space-sm)} .og-mini-p-2   {--og-pad-mini:var(--og-space-md)} .og-mini-p-3   {--og-pad-mini:var(--og-space-lg)} .og-mini-p-4   {--og-pad-mini:var(--og-space-xl)}
+
+@media (max-width: 1024px) { .og-pad { padding: var(--og-pad-tablet, var(--og-pad-desktop, var(--og-pad-mobile, var(--og-pad-mini, 0)))); } }
+@media (max-width: 768px)  { .og-pad { padding: var(--og-pad-mobile, var(--og-pad-tablet, var(--og-pad-desktop, var(--og-pad-mini, 0)))); } }
+@media (max-width: 400px)  { .og-pad { padding: var(--og-pad-mini, var(--og-pad-mobile, var(--og-pad-tablet, var(--og-pad-desktop, 0)))); } }

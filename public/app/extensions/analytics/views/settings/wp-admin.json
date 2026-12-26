@@ -1,0 +1,141 @@
+{
+  "id": "wp-admin",
+  "title": "{{analytics.settings.wp_admin.title}}",
+  "keepAlive": true,
+  "scripts": [
+    "extensions/analytics/assets/js/lib/api.js",
+    "extensions/analytics/assets/js/settings/wp-admin.js"
+  ],
+  "children": [
+    {
+      "type": "form",
+      "id": "oga-wp-admin",
+      "hook": "analytics:wp_admin_fields",
+      "load": "ogAnalyticsWpAdmin.load",
+      "onSubmit": "ogAnalyticsWpAdmin.save",
+      "fields": [
+        {
+          "type": "section",
+          "id": "oga-wpa-access",
+          "order": 5,
+          "alwaysOpen": true,
+          "title": "{{analytics.settings.wp_admin.grp_access}}",
+          "desc": "{{analytics.settings.wp_admin.grp_access_desc}}",
+          "children": [
+            {
+              "type": "checklist-from",
+              "title": "{{analytics.settings.wp_admin.view_roles}}",
+              "source": "settings/roles",
+              "value": "value",
+              "label": "label",
+              "desc": "desc",
+              "into": "view_roles",
+              "hint": "{{analytics.settings.wp_admin.view_roles_hint}}"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "id": "oga-wpa-screens",
+          "order": 10,
+          "alwaysOpen": true,
+          "title": "{{analytics.settings.wp_admin.grp_screens}}",
+          "desc": "{{analytics.settings.wp_admin.grp_screens_desc}}",
+          "children": [
+            {
+              "type": "checkbox",
+              "name": "dashboard_widget",
+              "switch": true,
+              "label": "{{analytics.settings.wp_admin.widget}}",
+              "hint": "{{analytics.settings.wp_admin.widget_hint}}",
+              "inline": true
+            },
+            {
+              "type": "checkbox",
+              "name": "admin_bar_views",
+              "switch": true,
+              "label": "{{analytics.settings.wp_admin.admin_bar}}",
+              "hint": "{{analytics.settings.wp_admin.admin_bar_hint}}",
+              "inline": true
+            },
+            {
+              "type": "checkbox",
+              "name": "editor_panel",
+              "switch": true,
+              "label": "{{analytics.settings.wp_admin.editor_panel}}",
+              "hint": "{{analytics.settings.wp_admin.editor_panel_hint}}",
+              "inline": true
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "id": "oga-wpa-column",
+          "order": 40,
+          "alwaysOpen": true,
+          "title": "{{analytics.settings.wp_admin.views_column}}",
+          "desc": "{{analytics.settings.wp_admin.grp_column_desc}}",
+          "children": [
+            {
+              "type": "group",
+              "id": "oga-col-header",
+              "fields": [
+                {
+                  "type": "select",
+                  "row": true,
+                  "name": "views_column_label",
+                  "label": "{{analytics.settings.wp_admin.label}}",
+                  "options": [
+                    {
+                      "value": "text",
+                      "label": "{{analytics.settings.wp_admin.label_text}}"
+                    },
+                    {
+                      "value": "icon",
+                      "label": "{{analytics.settings.wp_admin.label_icon}}"
+                    }
+                  ],
+                  "hint": "{{analytics.settings.wp_admin.label_hint}}"
+                },
+                {
+                  "type": "text",
+                  "name": "views_column_text",
+                  "label": "{{analytics.settings.wp_admin.text}}",
+                  "placeholder": "{{analytics.settings.wp_admin.text_placeholder}}",
+                  "maxLength": 30,
+                  "showIf": {
+                    "field": "views_column_label",
+                    "op": "eq",
+                    "value": "text"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "checklist-from",
+              "title": "{{analytics.settings.wp_admin.views_column_in}}",
+              "source": "settings/post-types",
+              "value": "value",
+              "label": "label",
+              "desc": "desc",
+              "into": "views_column",
+              "hint": "{{analytics.settings.wp_admin.views_column_hint}}"
+            }
+          ]
+        },
+        {
+          "type": "toolbar",
+          "right": [
+            {
+              "type": "button",
+              "label": "{{analytics.settings.wp_admin.save}}",
+              "variant": "primary",
+              "submit": true
+            }
+          ],
+          "order": 100
+        }
+      ]
+    }
+  ]
+}

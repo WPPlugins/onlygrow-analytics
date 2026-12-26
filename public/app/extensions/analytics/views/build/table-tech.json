@@ -1,0 +1,206 @@
+{
+  "type": "card",
+  "id": "devices-build-table",
+  "static": true,
+  "class": "oga-recent",
+  "children": [
+    {
+      "type": "toolbar",
+      "id": "devices-build-table-bar",
+      "left": [
+        {
+          "type": "html",
+          "html": "<h3 class='oga-lt-title'>{{analytics.reports.devices.all}}</h3>"
+        }
+      ],
+      "right": [
+        {
+          "type": "button",
+          "icon": "download",
+          "size": "sm",
+          "variant": "ghost",
+          "title": "{{analytics.reports.download}}",
+          "data": {
+            "export": "devices-build-table-dt"
+          }
+        },
+        {
+          "type": "button-group",
+          "id": "devices-build-group",
+          "value": "os",
+          "size": "sm",
+          "variant": "solid",
+          "onChange": "ogAnalyticsDevicesBuildTable.group",
+          "options": [
+            {
+              "value": "os",
+              "label": "{{analytics.devices.tab_os}}"
+            },
+            {
+              "value": "browsers",
+              "label": "{{analytics.devices.tab_browsers}}"
+            },
+            {
+              "value": "devices",
+              "label": "{{analytics.devices.tab_devices}}"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "icon": "columns",
+          "size": "sm",
+          "variant": "ghost",
+          "title": "{{analytics.reports.columns}}",
+          "data": {
+            "cols": "devices-build-table-dt"
+          }
+        }
+      ]
+    },
+    {
+      "type": "datatable",
+      "id": "devices-build-table-dt",
+      "class": "og-table-flat oga-recent-table oga-lt-table",
+      "skeleton": 15,
+      "empty": "{{analytics.reports.devices.empty}}",
+      "load": "ogAnalyticsDevicesBuildTable.load",
+      "columns": [
+        {
+          "key": "label",
+          "label": "{{analytics.reports.devices.col}}",
+          "format": "ogAnalyticsDevicesBuildTable.label",
+          "fixed": true,
+          "csv": "ogAnalyticsDevicesBuildTable.csvLabel"
+        },
+        {
+          "key": "n",
+          "label": "{{analytics.details.m_visits}}",
+          "align": "right",
+          "format": "ogAnalyticsDevicesBuildTable.n",
+          "sortable": true,
+          "group": "basic",
+          "csv": "ogAnalyticsDevicesBuildTable.csvN"
+        },
+        {
+          "key": "visitors",
+          "label": "{{analytics.details.m_visitors}}",
+          "align": "right",
+          "format": "ogAnalyticsDevicesBuildTable.metric",
+          "sortable": true,
+          "group": "basic",
+          "csv": "ogAnalyticsDevicesBuildTable.csvMetric"
+        },
+        {
+          "key": "share",
+          "label": "{{analytics.reports.share}}",
+          "align": "right",
+          "format": "ogAnalyticsDevicesBuildTable.share",
+          "group": "basic",
+          "csv": "ogAnalyticsDevicesBuildTable.csvShare"
+        },
+        {
+          "key": "views",
+          "label": "{{analytics.details.m_views}}",
+          "align": "right",
+          "format": "ogAnalyticsDevicesBuildTable.metric",
+          "sortable": true,
+          "group": "basic",
+          "csv": "ogAnalyticsDevicesBuildTable.csvMetric"
+        },
+        {
+          "key": "ppv",
+          "label": "{{analytics.details.m_ppv}}",
+          "align": "right",
+          "format": "ogAnalyticsDevicesBuildTable.metric",
+          "sortable": true,
+          "group": "behavior",
+          "csv": "ogAnalyticsDevicesBuildTable.csvMetric"
+        },
+        {
+          "key": "avg_visit",
+          "label": "{{analytics.details.m_avg_visit}}",
+          "align": "right",
+          "format": "ogAnalyticsDevicesBuildTable.metric",
+          "sortable": true,
+          "group": "behavior",
+          "csv": "ogAnalyticsDevicesBuildTable.csvMetric"
+        },
+        {
+          "key": "bounce",
+          "label": "{{analytics.details.m_bounce}}",
+          "align": "right",
+          "format": "ogAnalyticsDevicesBuildTable.metric",
+          "sortable": true,
+          "group": "behavior",
+          "csv": "ogAnalyticsDevicesBuildTable.csvMetric"
+        },
+        {
+          "key": "bounces",
+          "label": "{{analytics.details.m_bounces}}",
+          "align": "right",
+          "format": "ogAnalyticsDevicesBuildTable.metric",
+          "group": "behavior",
+          "hidden": true,
+          "csv": "ogAnalyticsDevicesBuildTable.csvMetric"
+        },
+        {
+          "key": "time_total",
+          "label": "{{analytics.details.m_time_total}}",
+          "align": "right",
+          "format": "ogAnalyticsDevicesBuildTable.metric",
+          "group": "behavior",
+          "hidden": true,
+          "csv": "ogAnalyticsDevicesBuildTable.csvMetric"
+        },
+        {
+          "key": "g_visits",
+          "label": "{{analytics.details.m_g_visits}}",
+          "align": "right",
+          "format": "ogAnalyticsDevicesBuildTable.metric",
+          "csv": "ogAnalyticsDevicesBuildTable.csvMetric",
+          "sortable": true,
+          "group": "growth",
+          "hidden": true
+        },
+        {
+          "key": "g_views",
+          "label": "{{analytics.details.m_g_views}}",
+          "align": "right",
+          "format": "ogAnalyticsDevicesBuildTable.metric",
+          "csv": "ogAnalyticsDevicesBuildTable.csvMetric",
+          "sortable": true,
+          "group": "growth",
+          "hidden": true
+        }
+      ],
+      "paginate": {
+        "mode": "api",
+        "size": 15
+      },
+      "columnPicker": {
+        "button": "[data-cols=\"devices-build-table-dt\"]",
+        "groups": [
+          {
+            "id": "basic",
+            "label": "{{analytics.reports.cols_basic}}"
+          },
+          {
+            "id": "behavior",
+            "label": "{{analytics.reports.cols_behavior}}"
+          },
+          {
+            "id": "growth",
+            "label": "{{analytics.reports.cols_growth}}"
+          }
+        ]
+      },
+      "export": {
+        "button": "[data-export=\"devices-build-table-dt\"]",
+        "name": "devices",
+        "perPage": 100,
+        "max": 5000
+      }
+    }
+  ]
+}

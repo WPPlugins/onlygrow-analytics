@@ -1,0 +1,9 @@
+.og-analytics-app {
+  .oga-summary-online.is-live .og-card-value::before { animation: oga-online-dot 2.4s ease-in-out infinite; }
+}
+
+@keyframes oga-online-dot { 0%, 100% { box-shadow: 0 0 0 0 rgb(48 189 27 / .45); } 50% { box-shadow: 0 0 0 5px rgb(48 189 27 / 0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .og-analytics-app .oga-summary-online.is-live .og-card-value::before { animation: none; }
+}

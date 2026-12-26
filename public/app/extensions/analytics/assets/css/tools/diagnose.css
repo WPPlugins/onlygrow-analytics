@@ -1,0 +1,29 @@
+.og-analytics-app {
+  & .oga-diag { max-width: 860px; }
+  & .oga-diag-intro { margin: 0 0 var(--og-space-md); color: var(--og-muted); }
+  & .oga-diag-bar { display: flex; align-items: center; gap: var(--og-space-sm); flex-wrap: wrap; margin-bottom: var(--og-space-md); }
+  & .oga-diag-summary { flex: 1 1 260px; margin: 0; font-weight: 600; }
+  & .oga-diag-summary.is-ok { color: var(--og-green, #1a7f37); }
+  & .oga-diag-summary.is-warn { color: var(--og-warning, #b26b00); }
+  & .oga-diag-summary.is-error { color: var(--og-red, #c62828); }
+  & .oga-diag-card { padding: var(--og-analytics-card-pad, 16px); margin-bottom: var(--og-space-lg); }
+  & .oga-diag-list { margin: 0; padding: 0; list-style: none; }
+  & .oga-diag-list li { display: flex; gap: var(--og-space-ms); padding: var(--og-space-sm) 0; border-top: 1px solid var(--og-border); }
+  & .oga-diag-list li:first-child { border-top: 0; padding-top: 0; }
+  & .oga-diag-list p { margin: 2px 0 0; color: var(--og-muted); font-size: .92em; }
+  & .oga-diag-ico { flex: 0 0 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; color: #fff; margin-top: 1px; }
+  & .is-ok .oga-diag-ico { background: var(--og-green, #1a7f37); }
+  & .is-warn .oga-diag-ico { background: var(--og-warning, #b26b00); }
+  & .is-error .oga-diag-ico { background: var(--og-red, #c62828); }
+  & .is-info .oga-diag-ico { background: var(--og-muted); font-style: italic; font-family: Georgia, serif; }
+  & .oga-diag-tag { font-size: .75em; text-transform: uppercase; letter-spacing: .04em; color: var(--og-muted); margin-left: 4px; }
+  & .is-warn .oga-diag-tag { color: var(--og-warning, #b26b00); }
+  & .is-error .oga-diag-tag { color: var(--og-red, #c62828); }
+  & .oga-diag-ex h3 { margin: 0 0 4px; font-size: .8em; text-transform: uppercase; letter-spacing: .04em; color: var(--og-muted); }
+  & .oga-diag-ex .og-table-wrap { margin-top: var(--og-space-sm); }
+  & .oga-diag-ex table { width: 100%; }
+  & .oga-diag-ex td:first-child { white-space: normal; }
+  & .oga-diag-ex td:not(:first-child), & .oga-diag-ex th:not(:first-child) { text-align: right; width: 80px; }
+  & .oga-diag-note { margin: var(--og-space-sm) 0 0; font-size: .85em; color: var(--og-muted); }
+}

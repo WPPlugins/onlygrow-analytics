@@ -1,0 +1,17 @@
+#og-analytics-app:not([data-mode="dark"]) :is(.og-input, .og-select):focus,
+.og-instance[data-og-slug="onlygrow-analytics"][data-theme]:not([data-mode="dark"]) :is(.og-input, .og-select):focus {
+  border-color: var(--og-input-focus);
+  box-shadow: 0 0 0 var(--wp-admin-border-width-focus, 1.5px) var(--og-input-focus);
+}
+#og-analytics-app:not([data-mode="dark"]) .og-setting:has(> select.og-setting-select:focus),
+.og-instance[data-og-slug="onlygrow-analytics"][data-theme]:not([data-mode="dark"]) .og-setting:has(> select.og-setting-select:focus) {
+  box-shadow: inset 0 0 0 1px var(--og-input-focus), 0 0 0 var(--wp-admin-border-width-focus, 1.5px) var(--og-input-focus);
+  & > select.og-setting-select:focus, & > select.og-setting-select:focus-visible { box-shadow: none; }
+}
+#og-analytics-app:not([data-mode="dark"]) .og-check-lg input[type="checkbox"]:focus-visible,
+.og-instance[data-og-slug="onlygrow-analytics"][data-theme]:not([data-mode="dark"]) .og-check-lg input[type="checkbox"]:focus-visible {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--og-input-focus);
+}
+
+#og-analytics-app .og-form:not(.og-form-full),
+.og-instance[data-og-slug="onlygrow-analytics"][data-theme] .og-form:not(.og-form-full) { max-width: 800px; }

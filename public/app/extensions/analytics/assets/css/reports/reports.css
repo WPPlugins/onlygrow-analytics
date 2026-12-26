@@ -1,0 +1,9 @@
+.og-analytics-app {
+  .oga-report-plan {
+    max-width: 760px; line-height: 1.6;
+    & h3 { margin: 0 0 var(--og-space-sm); }
+    & ol { margin: var(--og-space-sm) 0; padding-left: var(--og-space-lg); }
+    & li { margin-bottom: var(--og-space-xs); }
+    & p:last-child { margin-bottom: 0; color: var(--og-muted); }
+  }
+}

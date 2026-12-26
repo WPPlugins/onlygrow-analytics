@@ -1,0 +1,151 @@
+{
+    "features": [
+        "live",
+        "speed",
+        "cron",
+        "cache",
+        "geo",
+        "journey",
+        "types",
+        "authors"
+    ],
+    "typical": {
+        "live": "partial",
+        "speed": "no",
+        "cron": "no",
+        "cache": "partial",
+        "geo": "partial",
+        "journey": "no",
+        "types": "partial",
+        "authors": "partial"
+    },
+    "plugins": [
+        {
+            "name": "WP Statistics",
+            "plugins": [
+                "wp-statistics"
+            ],
+            "history": "wp-statistics",
+            "checked": "2026-10-15 (14.16.16)",
+            "marks": {
+                "live": "partial",
+                "speed": "no",
+                "cron": "no",
+                "cache": "partial",
+                "geo": "partial",
+                "journey": "no",
+                "types": "partial",
+                "authors": "partial"
+            }
+        },
+        {
+            "name": "Burst Statistics",
+            "plugins": [
+                "burst-statistics"
+            ],
+            "history": "burst",
+            "checked": "2026-10-15 (3.7.2)",
+            "marks": {
+                "live": "partial",
+                "speed": "partial",
+                "cron": "no",
+                "cache": "partial",
+                "geo": "partial",
+                "journey": "no",
+                "types": "no",
+                "authors": "no"
+            }
+        },
+        {
+            "name": "Independent Analytics",
+            "plugins": [
+                "independent-analytics"
+            ],
+            "history": "independent-analytics",
+            "checked": "2026-10-15 (2.15.5)",
+            "marks": {
+                "live": "partial",
+                "speed": "no",
+                "cron": "no",
+                "cache": "partial",
+                "geo": "yes",
+                "journey": "partial",
+                "types": "yes",
+                "authors": "yes"
+            }
+        },
+        {
+            "name": "Koko Analytics",
+            "plugins": [
+                "koko-analytics"
+            ],
+            "history": "koko"
+        },
+        {
+            "name": "Statify",
+            "plugins": [
+                "statify"
+            ],
+            "history": "statify"
+        },
+        {
+            "name": "SlimStat",
+            "plugins": [
+                "wp-slimstat"
+            ],
+            "history": "slimstat"
+        },
+        {
+            "name": "Matomo",
+            "plugins": [
+                "matomo"
+            ],
+            "history": "matomo"
+        },
+        {
+            "name": "Visitor Traffic",
+            "plugins": [
+                "visitors-traffic-real-time-statistics"
+            ],
+            "history": "visitor-traffic"
+        },
+        {
+            "name": "WP Visitor Statistics",
+            "plugins": [
+                "wp-stats-manager"
+            ],
+            "history": "wp-visitor-statistics"
+        },
+        {
+            "name": "Post Views Counter",
+            "plugins": [
+                "post-views-counter"
+            ],
+            "history": "post-views-counter"
+        },
+        {
+            "name": "MonsterInsights",
+            "plugins": [
+                "google-analytics-for-wordpress"
+            ]
+        },
+        {
+            "name": "ExactMetrics",
+            "plugins": [
+                "google-analytics-dashboard-for-wp"
+            ]
+        },
+        {
+            "name": "Analytify",
+            "plugins": [
+                "wp-analytify"
+            ]
+        },
+        {
+            "name": "Site Kit by Google",
+            "plugins": [
+                "google-site-kit"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "details-geo",
+  "modal": {
+    "size": "xl",
+    "header": {
+      "left": [
+        {
+          "type": "html",
+          "html": "<span class='og-modal-title oga-detail-title' data-oga-detail-title></span><input type='search' class='og-input oga-detail-search' data-oga-detail-search autocomplete='off' placeholder='{{analytics.details.search}}'>"
+        }
+      ]
+    }
+  },
+  "children": [
+    {
+      "type": "html",
+      "html": "<div class='oga-detail' data-oga-detail-list></div>"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+.og-analytics-app .og-form--oga-export {
+  .og-dr-btn { --og-btn-py: 8px; }
+  .og-dr-caret { line-height: 1; font-size: 1.4em; }
+}
+.og-analytics-app .og-form--oga-export {
+  .oga-export-filters { margin: 0; padding: 0; }
+  .oga-export-filters-hint { margin: 4px 0 0; }
+}
+
+.og-analytics-app .og-form--oga-settings-io .oga-io-pick { display: flex; flex-direction: column; gap: 4px; }
+.og-analytics-app .og-form--oga-settings-io .oga-io-pick .oga-io-hint { margin: 0; }

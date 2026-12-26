@@ -1,0 +1,227 @@
+{
+    "id": "tracking",
+    "title": "{{analytics.settings.tracking.title}}",
+    "keepAlive": true,
+    "scripts": [
+        "extensions/analytics/assets/js/lib/api.js",
+        "extensions/analytics/assets/js/settings/tracking.js",
+        "extensions/analytics/assets/js/lib/format.js",
+        "extensions/analytics/assets/js/settings/spam-list.js"
+    ],
+    "children": [
+        {
+            "type": "form",
+            "id": "oga-tracking",
+            "hook": "analytics:exclusions_fields",
+            "load": "ogAnalyticsTracking.load",
+            "onSubmit": "ogAnalyticsTracking.save",
+            "fields": [
+                {
+                    "type": "section",
+                    "id": "oga-ex-users",
+                    "order": 10,
+                    "alwaysOpen": true,
+                    "title": "{{analytics.settings.tracking.grp_users}}",
+                    "desc": "{{analytics.settings.tracking.grp_users_desc}}",
+                    "children": [
+                        {
+                            "type": "checkbox",
+                            "switch": true,
+                            "name": "count_logged_in",
+                            "label": "{{analytics.settings.tracking.logged}}",
+                            "hint": "{{analytics.settings.tracking.logged_hint}}",
+                            "inline": true
+                        },
+                        {
+                            "type": "checklist-from",
+                            "title": "{{analytics.settings.tracking.roles}}",
+                            "hint": "{{analytics.settings.tracking.roles_hint}}",
+                            "source": "settings/roles",
+                            "value": "value",
+                            "label": "label",
+                            "desc": "desc",
+                            "into": "exclude_roles",
+                            "showIf": {
+                                "field": "count_logged_in",
+                                "op": "eq",
+                                "value": true
+                            }
+                        },
+                        {
+                            "type": "checkbox",
+                            "switch": true,
+                            "name": "ignore_browser",
+                            "label": "{{analytics.settings.tracking.browser}}",
+                            "hint": "{{analytics.settings.tracking.browser_hint}}",
+                            "inline": true
+                        }
+                    ]
+                },
+                {
+                    "type": "section",
+                    "id": "oga-ex-content",
+                    "order": 30,
+                    "alwaysOpen": true,
+                    "title": "{{analytics.settings.tracking.grp_content}}",
+                    "desc": "{{analytics.settings.tracking.grp_content_desc}}",
+                    "children": [
+                        {
+                            "type": "checklist-from",
+                            "title": "{{analytics.settings.tracking.types}}",
+                            "source": "settings/content-types",
+                            "value": "value",
+                            "label": "label",
+                            "desc": "desc",
+                            "into": "exclude_post_types",
+                            "hint": "{{analytics.settings.tracking.types_hint}}"
+                        }
+                    ]
+                },
+                {
+                    "type": "section",
+                    "id": "oga-ex-ips",
+                    "order": 50,
+                    "alwaysOpen": true,
+                    "title": "{{analytics.settings.tracking.ips}}",
+                    "desc": "{{analytics.settings.tracking.grp_ips_desc}}",
+                    "children": [
+                        {
+                            "type": "group",
+                            "id": "oga-ips",
+                            "fields": [
+                                {
+                                    "type": "html",
+                                    "html": "<input type='hidden' name='exclude_ips_input' value='rows' data-oga-ips-face>"
+                                },
+                                {
+                                    "type": "tabs",
+                                    "id": "oga-ips-tabs",
+                                    "tabs": [
+                                        {
+                                            "id": "rows",
+                                            "label": "{{analytics.settings.tracking.ips_rows}}",
+                                            "children": [
+                                                {
+                                                    "type": "repeater",
+                                                    "name": "exclude_ips",
+                                                    "addText": "{{analytics.settings.tracking.add_ip}}",
+                                                    "fields": [
+                                                        {
+                                                            "type": "text",
+                                                            "name": "ip",
+                                                            "placeholder": "203.0.113.7 · 192.168.1.* · 10.0.0.0/24"
+                                                        }
+                                                    ]
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "id": "list",
+                                            "label": "{{analytics.settings.tracking.ips_list}}",
+                                            "children": [
+                                                {
+                                                    "type": "textarea",
+                                                    "name": "exclude_ips_list",
+                                                    "rows": 6,
+                                                    "placeholder": "203.0.113.7\n192.168.1.*\n10.0.0.0/24"
+                                                }
+                                            ]
+                                        }
+                                    ],
+                                    "actions": [
+                                        {
+                                            "type": "button",
+                                            "label": "{{analytics.settings.tracking.ignore_my_ip}}",
+                                            "icon": "eye-off",
+                                            "variant": "outline",
+                                            "size": "sm",
+                                            "class": "oga-ignore-ip",
+                                            "onClick": "ogAnalyticsTracking.ignoreMyIp"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "html",
+                                    "html": "<span class='og-field-hint'>{{analytics.settings.tracking.ips_hint}}</span>"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "section",
+                    "id": "oga-ex-spam",
+                    "order": 60,
+                    "alwaysOpen": true,
+                    "title": "{{analytics.settings.tracking.grp_spam}}",
+                    "desc": "{{analytics.settings.tracking.grp_spam_desc}}",
+                    "children": [
+                        {
+                            "type": "checkbox",
+                            "name": "block_referrer_spam",
+                            "switch": true,
+                            "label": "{{analytics.settings.tracking.spam}}",
+                            "hint": "{{analytics.settings.tracking.spam_hint}}",
+                            "inline": true
+                        },
+                        {
+                            "type": "checkbox",
+                            "name": "exclude_comment_spam",
+                            "switch": true,
+                            "value": true,
+                            "label": "{{analytics.settings.tracking.comment_spam}}",
+                            "hint": "{{analytics.settings.tracking.comment_spam_hint}}",
+                            "inline": true
+                        },
+                        {
+                            "type": "checkbox",
+                            "name": "exclude_flagged",
+                            "switch": true,
+                            "label": "{{analytics.settings.tracking.flagged}}",
+                            "hint": "{{analytics.settings.tracking.flagged_hint}}",
+                            "inline": true
+                        },
+                        {
+                            "type": "number",
+                            "name": "bot_view_threshold",
+                            "min": 0,
+                            "max": 100000,
+                            "label": "{{analytics.settings.tracking.bot_threshold}}",
+                            "placeholder": "300",
+                            "hint": "{{analytics.settings.tracking.bot_threshold_hint}}"
+                        }
+                    ]
+                },
+                {
+                    "type": "section",
+                    "id": "oga-ex-rules",
+                    "order": 80,
+                    "open": true,
+                    "title": "{{analytics.settings.tracking.rules}}",
+                    "desc": "{{analytics.settings.tracking.grp_rules_desc}}",
+                    "children": [
+                        {
+                            "type": "textarea",
+                            "name": "exclude_rules",
+                            "rows": 4,
+                            "placeholder": "staging.example.com\n/facebook(externalhit|bot)/i",
+                            "hint": "{{analytics.settings.tracking.rules_hint}}"
+                        }
+                    ]
+                },
+                {
+                    "type": "toolbar",
+                    "right": [
+                        {
+                            "type": "button",
+                            "label": "{{analytics.settings.tracking.save}}",
+                            "variant": "primary",
+                            "submit": true
+                        }
+                    ],
+                    "order": 100
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,104 @@
+.og-btn {
+  display: inline-flex; align-items: center; gap: var(--og-space-sm);
+  appearance: none;
+  padding: var(--og-btn-py) var(--og-btn-px);
+  border: 1px solid var(--og-btn-bd);
+  border-radius: var(--og-btn-radius);
+  background: var(--og-btn-bg);
+  color: var(--og-btn-fg);
+  font: inherit; font-weight: var(--og-btn-fw); line-height: 1.2;
+  text-transform: var(--og-btn-tt); letter-spacing: var(--og-btn-ls);
+  cursor: pointer;
+  transition: background .12s ease, border-color .12s ease, color .12s ease,
+              transform 80ms cubic-bezier(.34, 1.56, .64, 1), box-shadow .12s ease;
+}
+.og-btn:hover  {
+  background:   var(--og-btn-bg-hover, var(--og-btn-bg));
+  color:        var(--og-btn-fg-hover, var(--og-btn-fg));
+  border-color: var(--og-btn-bd-hover, var(--og-btn-bd));
+}
+.og-btn:active { transform: translateY(var(--og-btn-press)); }
+.og-btn:active {
+  background: color-mix(in oklch, var(--og-btn-bg-hover, var(--og-btn-bg)), var(--og-ink) var(--og-btn-press-mix));
+}
+.og-btn:focus-visible { outline: none; box-shadow: var(--og-ring); }
+
+.og-btn:disabled,
+.og-btn[disabled] {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  background:   var(--og-btn-bg);
+  color:        var(--og-btn-fg);
+  border-color: var(--og-btn-bd);
+}
+
+.og-btn-primary {
+  --og-btn-bg: var(--og-primary); --og-btn-fg: var(--og-on-primary); --og-btn-bd: var(--og-primary);
+  --og-btn-bg-hover: var(--og-primary-hover); --og-btn-bd-hover: var(--og-primary-hover);
+}
+.og-btn-ghost   {
+  --og-btn-bg: transparent; --og-btn-bd: var(--og-border); --og-btn-fg: var(--og-fg);
+  --og-btn-bg-hover: var(--og-surface); --og-btn-bd-hover: var(--og-muted);
+}
+.og-btn-outline {
+  --og-btn-bg: color-mix(in oklch, var(--og-primary) 12%, var(--og-base));
+  --og-btn-bd: var(--og-primary);
+  --og-btn-fg: var(--og-primary);
+  --og-btn-bg-hover: var(--og-primary); --og-btn-fg-hover: var(--og-on-primary); --og-btn-bd-hover: var(--og-primary);
+}
+.og-btn.og-btn-fill { background: var(--og-btn-bd); color: var(--og-btn-fill-fg); }
+.og-btn.og-btn-fill:hover {
+  background: var(--og-btn-bd-hover, var(--og-btn-bd)); border-color: var(--og-btn-bd-hover, var(--og-btn-bd)); color: var(--og-btn-fill-fg);
+}
+.og-btn.og-btn-fill:active { background: color-mix(in oklch, var(--og-btn-bd-hover, var(--og-btn-bd)), var(--og-ink) var(--og-btn-press-mix)); }
+.og-btn-success {
+  --og-btn-bg: var(--og-success); --og-btn-fg: var(--og-white); --og-btn-bd: var(--og-success);
+  --og-btn-bg-hover: color-mix(in oklch, var(--og-success) 82%, var(--og-black));
+  --og-btn-bd-hover: color-mix(in oklch, var(--og-success) 82%, var(--og-black));
+}
+.og-btn-warning {
+  --og-btn-bg: var(--og-warning); --og-btn-fg: var(--og-white); --og-btn-bd: var(--og-warning);
+  --og-btn-bg-hover: color-mix(in oklch, var(--og-warning) 82%, var(--og-black));
+  --og-btn-bd-hover: color-mix(in oklch, var(--og-warning) 82%, var(--og-black));
+}
+.og-btn-danger  {
+  --og-btn-bg: color-mix(in oklch, var(--og-error) 12%, var(--og-base));
+  --og-btn-fg: var(--og-error);
+  --og-btn-bd: var(--og-error);
+  --og-btn-bg-hover: var(--og-error); --og-btn-fg-hover: var(--og-white); --og-btn-bd-hover: var(--og-error);
+}
+
+.og-btn-chip {
+  --og-btn-radius: 999px;
+  --og-btn-py: var(--og-chip-py); --og-btn-px: var(--og-chip-px);
+  --og-btn-bg: transparent; --og-btn-bd: var(--og-border); --og-btn-fg: var(--og-muted);
+  --og-btn-bg-hover: transparent; --og-btn-bd-hover: var(--og-muted); --og-btn-fg-hover: var(--og-fg);
+  --og-btn-fw: 400;
+  --og-btn-press: 0;
+  gap: var(--og-space-xs);
+  font-size: var(--og-chip-fs);
+  white-space: nowrap;
+}
+.og-btn-chip.is-on {
+  --og-btn-bg: color-mix(in oklch, var(--og-chip-accent) 10%, var(--og-bg));
+  --og-btn-bd: var(--og-chip-accent);
+  --og-btn-fg: var(--og-chip-accent);
+  --og-btn-bg-hover: color-mix(in oklch, var(--og-chip-accent) 16%, var(--og-bg));
+  --og-btn-bd-hover: var(--og-chip-accent); --og-btn-fg-hover: var(--og-chip-accent);
+}
+.og-btn-chip.og-chip-success { --og-chip-accent: var(--og-success); }
+.og-btn-chip.og-chip-warning { --og-chip-accent: var(--og-warning); }
+.og-btn-chip.og-chip-error   { --og-chip-accent: var(--og-error); }
+.og-btn-chip.og-chip-flat { --og-btn-bd: transparent; --og-btn-bd-hover: transparent;
+  --og-btn-bg-hover: var(--og-surface); }
+.og-btn-chip .og-btn-ico svg { width: 1em; height: 1em; }
+
+.og-btn-sm { --og-btn-py: 6px;  --og-btn-px: 11px; font-size: .85em; }
+.og-btn-lg { --og-btn-py: 12px; --og-btn-px: 22px; font-size: 1.05em; }
+.og-btn-xl { --og-btn-py: 15px; --og-btn-px: 28px; font-size: 1.15em; }
+
+.og-btn-ico { display: inline-flex; }
+.og-btn-ico svg { width: 1.15em; height: 1.15em; display: block; }
+.og-btn-icon { padding: var(--og-btn-py); gap: 0; }

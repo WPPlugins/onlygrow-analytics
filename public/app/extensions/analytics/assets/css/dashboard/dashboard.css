@@ -1,0 +1,81 @@
+.og-analytics-app {
+  .og-view--analytics-dashboard { --og-analytics-content-pl: 0px; }
+  @media (max-width: 1024px) { .og-view--analytics-dashboard { padding-left: 0; } }
+  .og-view--analytics-dashboard > .og-slot { margin-left: var(--og-space-lg); }
+
+  .og-widgets--dashboard-widgets { margin: var(--og-space-lg) 0 0 var(--og-space-lg); }
+
+  .oga-summary {
+    margin: 0 0 25px var(--og-space-lg);
+    transition: opacity .2s;
+    &.is-loading { opacity: .45; }
+    & .og-card { padding: var(--og-analytics-card-pad); }
+    & .og-card-value { position: relative; font-size: 1.15em; font-weight: 400; font-variant-numeric: tabular-nums; }
+    & .og-card-value small { font-size: .7em; font-weight: 400; color: var(--og-muted); }
+    & .og-card-label { margin-top: 2px; line-height: 1.25; }
+    & .oga-delta {
+      position: absolute; top: -.55em; z-index: 1; opacity: 0; pointer-events: none;
+      padding: 0 4px; font-size: .6em; font-weight: 600; line-height: 1.5; border-radius: 2px;
+      color: #fff; background: var(--og-green, #30bd1b);
+      &.is-down { background: var(--og-red, #e5484d); }
+      &.is-on { animation: oga-delta-pop 2.8s ease forwards; }
+    }
+    & .oga-trend {
+      display: inline-block; margin-left: 6px; padding: 0 2px; font-size: .75em; line-height: 1; vertical-align: .1em;
+      cursor: default; color: var(--og-faint);
+      &.is-up   { color: var(--og-green, #1a7f37); }
+      &.is-down { color: var(--og-red, #d63638); }
+    }
+  }
+  .oga-summary-online .og-card-value::before {
+    content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; vertical-align: middle;
+    border-radius: 50%; background: var(--og-green, #30bd1b);
+  }
+}
+
+@media (min-width: 1200px) {
+  .og-analytics-app .og-view--analytics-dashboard {
+    display: grid; align-content: start;
+    grid-template-columns: var(--og-space-lg) repeat(4, minmax(0, 1fr));
+    grid-template-areas:
+      "notices notices notices notices notices"
+      "viewtop viewtop viewtop viewtop viewtop"
+      "health health health health health"
+      ".      s1     s2     s3     s4"
+      "chart  chart  chart  chart  s5"
+      "chart  chart  chart  chart  s6"
+      "chart  chart  chart  chart  s7"
+      "chart  chart  chart  chart  s8"
+      "online online online online online"
+      "widgets widgets widgets widgets widgets";
+    & > * { grid-column: 1 / -1; }
+    & > [data-oga-health] { grid-area: health; }
+    & > .og-slot-top { grid-area: notices; }
+    & > .og-slot-view { grid-area: viewtop; }
+    & > .og-card--visits-chart { grid-area: chart; margin-right: var(--og-space-md); align-self: start; }
+    & > .oga-summary { display: contents; }
+    & > .oga-summary > .og-card:nth-child(1) { grid-area: s1; border-left-width: 1px; }
+    & > .oga-summary > .og-card:nth-child(2) { grid-area: s2; }
+    & > .oga-summary > .og-card:nth-child(3) { grid-area: s3; }
+    & > .oga-summary > .og-card:nth-child(4) { grid-area: s4; }
+    & > .oga-summary > .og-card:nth-child(-n+4) { border-top-width: 1px; margin-bottom: 25px; }
+    & > .oga-summary > .og-card:nth-child(5) { grid-area: s5; border-top-width: 1px; }
+    & > .oga-summary > .og-card:nth-child(6) { grid-area: s6; }
+    & > .oga-summary > .og-card:nth-child(7) { grid-area: s7; }
+    & > .oga-summary > .og-card:nth-child(8) { grid-area: s8; }
+    & > .oga-summary > .og-card:nth-child(n+5) { border-left-width: 1px; }
+    & > .oga-summary > .og-card:nth-child(n+5) { background: transparent; }
+    & > .oga-summary > .og-card:nth-child(n+5) .og-card-value { font-size: 1.3em; }
+    & > .oga-summary > .og-card:nth-child(n+5) .og-card-label { margin-top: 8px; }
+    & > .oga-summary.is-loading > .og-card { opacity: .45; }
+    & > .og-card--online-visitors { grid-area: online; }
+    & > .og-widgets { grid-area: widgets; }
+  }
+}
+
+@keyframes oga-delta-pop {
+  0%   { opacity: 0; transform: translateY(4px); }
+  15%  { opacity: 1; transform: none; }
+  75%  { opacity: 1; }
+  100% { opacity: 0; }
+}

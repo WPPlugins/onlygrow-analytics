@@ -1,0 +1,17 @@
+.og-analytics-app {
+  & .oga-history { max-width: 860px; margin: var(--og-space-md) 0; border: 1px solid var(--og-border); border-radius: var(--og-radius); }
+  & .oga-history-row {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--og-space-md); flex-wrap: wrap;
+    padding: var(--og-space-md); border-top: 1px solid var(--og-border);
+    &:first-child { border-top: 0; }
+  }
+  & .oga-history-info { flex: 1 1 320px; min-width: 0; }
+  & .oga-history-name { margin: 0 0 4px; font-weight: 600; }
+  & .oga-history-meta { margin: 0; color: var(--og-muted); font-size: .9em; line-height: 1.5; }
+  & .oga-history-status.is-done { color: var(--og-success, #1a7f37); }
+  & .oga-history-actions { display: flex; gap: var(--og-space-sm); flex-wrap: wrap; }
+  & .oga-history-note { max-width: 860px; font-size: .9em; }
+  & .oga-history.is-empty { border: 0; }
+  & .oga-history-empty { padding: var(--og-space-md) var(--og-space-lg); line-height: 1.55; }
+  & .oga-history.is-loading { border: 0; display: flex; flex-direction: column; gap: 12px; padding: var(--og-space-md) var(--og-space-lg); }
+}

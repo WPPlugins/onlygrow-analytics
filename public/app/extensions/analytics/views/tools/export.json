@@ -1,0 +1,144 @@
+{
+    "id": "export",
+    "title": "{{analytics.nav.t_export}}",
+    "keepAlive": true,
+    "onLoad": "ogAnalyticsExport.mount",
+    "scripts": [
+        "extensions/analytics/assets/js/lib/api.js",
+        "extensions/analytics/assets/js/reports/report-filters.js",
+        "extensions/analytics/assets/js/tools/export.js"
+    ],
+    "children": [
+        {
+            "type": "form",
+            "id": "oga-export",
+            "onSubmit": "ogAnalyticsExport.download",
+            "fields": [
+                {
+                    "type": "section",
+                    "id": "oga-export-data",
+                    "title": "{{analytics.tools.export.data_title}}",
+                    "alwaysOpen": true,
+                    "children": [
+                        {
+                            "type": "select",
+                            "row": true,
+                            "name": "set",
+                            "label": "{{analytics.tools.export.set}}",
+                            "options": [
+                                {
+                                    "value": "daily",
+                                    "label": "{{analytics.tools.export.set_daily}}"
+                                },
+                                {
+                                    "value": "hourly",
+                                    "label": "{{analytics.tools.export.set_hourly}}"
+                                },
+                                {
+                                    "value": "pages",
+                                    "label": "{{analytics.tools.export.set_pages}}"
+                                },
+                                {
+                                    "value": "sources",
+                                    "label": "{{analytics.tools.export.set_sources}}"
+                                },
+                                {
+                                    "value": "countries",
+                                    "label": "{{analytics.tools.export.set_countries}}"
+                                },
+                                {
+                                    "value": "devices",
+                                    "label": "{{analytics.tools.export.set_devices}}"
+                                },
+                                {
+                                    "value": "visits",
+                                    "label": "{{analytics.tools.export.set_visits}}"
+                                }
+                            ],
+                            "hint": "{{analytics.tools.export.set_hint}}"
+                        },
+                        {
+                            "type": "html",
+                            "html": "<div class='oga-export-filters-wrap'><div class='oga-report-filters oga-export-filters' data-oga-filters data-oga-export-filters></div><p class='og-field-hint oga-export-filters-hint'>{{analytics.tools.export.filters_hint}}</p></div>"
+                        },
+                        {
+                            "type": "toolbar",
+                            "left": [
+                                {
+                                    "type": "date-range",
+                                    "id": "oga-export-range",
+                                    "value": {
+                                        "preset": "last30"
+                                    },
+                                    "months": 2
+                                }
+                            ],
+                            "right": [
+                                {
+                                    "type": "button",
+                                    "label": "{{analytics.tools.export.download}}",
+                                    "icon": "download",
+                                    "variant": "primary",
+                                    "submit": true
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "type": "form",
+            "id": "oga-settings-io",
+            "onSubmit": "ogAnalyticsExport.importSettings",
+            "fields": [
+                {
+                    "type": "section",
+                    "id": "oga-settings-io-sec",
+                    "title": "{{analytics.tools.settings.title}}",
+                    "desc": "{{analytics.tools.settings.intro}}",
+                    "alwaysOpen": true,
+                    "children": [
+                        {
+                            "type": "group",
+                            "id": "oga-io-cols",
+                            "cols": 2,
+                            "fields": [
+                                {
+                                    "type": "group",
+                                    "id": "oga-io-out",
+                                    "fields": [
+                                        {
+                                            "type": "button",
+                                            "label": "{{analytics.tools.settings.export}}",
+                                            "icon": "download",
+                                            "variant": "outline",
+                                            "onClick": "ogAnalyticsExport.exportSettings"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "group",
+                                    "id": "oga-io-in",
+                                    "fields": [
+                                        {
+                                            "type": "button",
+                                            "label": "{{analytics.tools.settings.import}}",
+                                            "icon": "upload",
+                                            "variant": "primary",
+                                            "submit": true
+                                        },
+                                        {
+                                            "type": "html",
+                                            "html": "<div class='oga-io-pick'><input type='file' id='oga-settings-file' class='oga-io-file' accept='application/json,.json' aria-label='{{analytics.tools.settings.file}}' data-oga-settings-file><p class='og-field-hint oga-io-hint'>{{analytics.tools.settings.import_hint}}</p></div>"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

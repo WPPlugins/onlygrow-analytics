@@ -1,0 +1,27 @@
+{
+  "id": "visitor",
+  "modal": {
+    "size": "xl",
+    "title": "{{analytics.visitor.title}}"
+  },
+  "styles": [
+    "extensions/analytics/assets/css/visitor/visitor.css"
+  ],
+  "scripts": [
+    "extensions/analytics/assets/js/lib/api.js",
+    "extensions/analytics/assets/js/lib/format.js",
+    "extensions/analytics/assets/js/lib/visitor.js",
+    "extensions/analytics/assets/js/dashboard/list-widget.js",
+    "extensions/analytics/assets/js/dashboard/geo.js",
+    "extensions/analytics/assets/js/dashboard/devices.js",
+    "extensions/analytics/assets/js/reports/visitors-recent.js",
+    "extensions/analytics/assets/js/visitor/visitor.js"
+  ],
+  "onLoad": "ogAnalyticsVisitorModal.mount",
+  "children": [
+    {
+      "type": "html",
+      "html": "<div class='oga-visitor' data-oga-visitor-body><p class='oga-visitor-msg'>{{analytics.visitor.loading}}</p></div>"
+    }
+  ]
+}

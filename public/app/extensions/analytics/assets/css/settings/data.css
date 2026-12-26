@@ -1,0 +1,11 @@
+.og-analytics-app {
+  .og-form--oga-reset { margin-top: var(--og-space-lg); }
+  .og-section--oga-danger {
+    border-color: color-mix(in oklch, var(--og-error) 45%, var(--og-border));
+    & > .og-section-header {
+      color: color-mix(in oklch, var(--og-error) 75%, var(--og-ink));
+      border-bottom: 1px solid color-mix(in oklch, var(--og-error) 25%, var(--og-border));
+    }
+    & > .og-section-body { padding: var(--og-space-md); }
+  }
+}

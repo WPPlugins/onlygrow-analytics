@@ -1,0 +1,18 @@
+{
+    "id": "family",
+    "title": "{{analytics.nav.t_family}}",
+    "keepAlive": false,
+    "children": [
+        {
+            "type": "html",
+            "html": "<p class='og-text-muted oga-family-intro'>{{analytics.tools.family.intro}}</p>"
+        },
+        {
+            "type": "consent",
+            "where": "family"
+        },
+        {
+            "type": "family"
+        }
+    ]
+}

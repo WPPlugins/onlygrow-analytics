@@ -1,0 +1,26 @@
+.og-analytics-app {
+  .og-view:has(> .oga-build-bar) { --og-analytics-content-pl: 0px; }
+  .oga-build-bar {
+    margin: 0 0 var(--og-space-md) var(--og-space-lg); padding: 0; border: 0; box-shadow: none; background: transparent;
+    & .og-toolbar { margin-top: 0; margin-bottom: 6px; }
+    & .oga-report-filters { margin-left: 0; }
+    & .oga-build-scene { min-height: 0; }
+  }
+  .oga-build-reset { display: none; }
+  .oga-build-editing .oga-build-reset { display: inline-flex; }
+  .oga-build-bar .og-toolbar { flex-wrap: nowrap; }
+  .oga-build-bar .og-toolbar-left { flex: 1 1 auto; min-width: 0; align-self: flex-start; }
+  .oga-build-bar .og-toolbar-right { flex: 0 0 auto; }
+  .oga-build-intro { margin: 0; font-size: .9em; color: var(--og-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .oga-build-bar .og-btn-group[hidden] { display: none; }
+  .og-view:has(> .oga-build-bar) .og-builder-field { margin-left: var(--og-space-lg); }
+  .og-builder .oga-recent { margin: 0; }
+  .og-builder .oga-summary { margin: 0; }
+  .og-builder .og-card--visits-chart { margin: 0; }
+  .og-view:has(> .oga-build-bar) .og-builder-cell:first-child .og-card--visits-chart { margin-left: calc(-1 * var(--og-space-lg)); }
+  .og-builder .og-widgets { margin: 0; }
+  .og-builder-el-body > .og-widgets { flex: 1 1 auto; }
+  .oga-build-text { margin: 0; color: var(--og-muted); white-space: pre-line; }
+  .oga-build-map { width: 100%; max-width: 980px; margin: 0 auto; }
+  .oga-build-map .oga-map-legend { justify-content: center; }
+}

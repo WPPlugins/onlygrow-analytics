@@ -1,0 +1,92 @@
+#og-analytics-app,
+.og-instance[data-og-slug="onlygrow-analytics"][data-theme] {
+  --og-font:         -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+  --og-font-display: var(--og-font);
+  --og-font-mono:    Consolas, Monaco, monospace;
+
+  --og-analytics-radius: 4px;
+  --og-analytics-blue: #3d7ddc;
+  --og-analytics-blue-2:      #2271b1;
+  --og-analytics-blue-2-dark: #135e96;
+
+  --og-tab-radius:     var(--og-analytics-radius);
+  --og-btn-radius:     var(--og-analytics-radius);
+  --og-group-i-radius: var(--og-analytics-radius);
+  --og-input-radius:   var(--og-analytics-radius);
+  --og-analytics-card-radius: 5px;
+  --og-card-radius:    var(--og-analytics-card-radius);
+  --og-group-on-bg:    transparent;
+  --og-group-on-fg:    var(--og-primary);
+
+  --og-analytics-card-pad-y: 10px;
+  --og-analytics-card-pad-x: 12px;
+  --og-analytics-card-pad: var(--og-analytics-card-pad-y) var(--og-analytics-card-pad-x);
+  --og-widget-pad:         var(--og-analytics-card-pad);
+  --og-widget-title-fs:    .8em;
+  --og-tabs-fs:            calc(.85em + 1px);
+  --og-tabs-btn-py:        6px;
+  --og-tabs-btn-px:        10px;
+  --og-analytics-content-max: 1420px;
+  --og-rail-w:             85px;
+  --og-analytics-rail-active-bd: color-mix(in oklch, var(--og-ink) 14%, transparent);
+  --og-subnav-w:           auto;
+  --og-analytics-page-bg:  var(--og-bg);
+
+
+  --og-analytics-map-lo: color-mix(in oklch, var(--og-ink) 10%, var(--og-base));
+  --og-analytics-map-hi: #4f46e5;
+}
+
+
+#og-analytics-app:not([data-mode="dark"]),
+.og-instance[data-og-slug="onlygrow-analytics"][data-theme]:not([data-mode="dark"]) {
+  --og-analytics-line: #dcdcde;
+  --og-header-bd: var(--og-analytics-line);
+  --og-rail-bd:   var(--og-analytics-line);
+  --og-analytics-rail-active-bd: var(--og-analytics-line);
+  --og-analytics-page-bg: #f0f0f1;
+  --og-analytics-black: #1e1e1e;
+  --og-primary:        var(--og-analytics-black);
+  --og-rail-active-bg: var(--og-analytics-black);
+  --og-bar-bg:         var(--og-analytics-black);
+  --og-bar-bd:         var(--og-analytics-black);
+  --og-bar-active-fg:  var(--og-analytics-black);
+  --og-analytics-card-line: rgba(0, 0, 0, .1);
+  --og-card-bg:        #ffffff;
+  --og-card-bd:        transparent;
+  --og-card-shadow:    0 0 0 1px var(--og-analytics-card-line);
+  --og-analytics-wp:       var(--wp-admin-theme-color, #3858e9);
+  --og-analytics-wp-dark:  var(--wp-admin-theme-color-darker-20, #183ad6);
+  --og-analytics-wp-tint:  rgba(var(--wp-admin-theme-color--rgb, 56, 88, 233), .04);
+  --og-analytics-btn-line: #b9b9b980;
+  --og-input-focus:  var(--og-analytics-wp);
+  --og-ring:         0 0 0 2px var(--og-analytics-wp);
+  --og-switch-thumb:  12px;
+  --og-switch-pad:    3px;
+  --og-switch-travel: 1.5;
+  --og-switch-on:     var(--og-analytics-wp);
+  --og-switch-off:    #949494;
+  --og-switch-text-on: var(--og-analytics-blue-2);
+}
+#og-analytics-app:not([data-mode="dark"]) .og-cols-flush {
+  --og-card-bd:     var(--og-analytics-card-line);
+  --og-card-shadow: none;
+}
+
+#og-analytics-app:not([data-mode="dark"]) {
+  --og-rail-bg: transparent;
+  --og-subnav-bg: transparent;
+}
+
+#og-analytics-app[data-mode="dark"] {
+  --og-analytics-chart-band:    #141414;
+  --og-analytics-chart-grid:    #262626;
+  --og-analytics-chart-axis:    #3a3a3a;
+  --og-analytics-chart-label:   #818181;
+  --og-analytics-chart-tick:    #a8a8a8;
+  --og-analytics-chart-hover:   rgba(255, 255, 255, .06);
+  --og-analytics-chart-pill-bg: #2a2a2a;
+  --og-analytics-chart-pill-fg: #e1e1e1;
+  --og-analytics-chart-dot:     #000000;
+  --og-analytics-chart-tip:     #3a3a3e;
+}

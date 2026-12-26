@@ -1,0 +1,22 @@
+.og-analytics-app {
+  .og-card--visits-chart {
+    padding: 0; border: 0; box-shadow: none; background: transparent;
+    & .og-toolbar { margin-top: 0; margin-bottom: 6px; }
+    &.is-loading .oga-bars3d { opacity: .45; transition: opacity .2s; }
+    --oga-chart-shift: 10px;
+    & [data-oga-chart] { margin-left: var(--oga-chart-shift); }
+    .oga-legend { padding-left: calc(var(--og-analytics-plot-left, 0px) + var(--oga-chart-shift)); }
+  }
+
+  .oga-legend {
+    display: flex; flex-wrap: wrap; gap: 4px 14px;
+    & button {
+      all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--og-muted, #555);
+      & i { width: 14px; height: 14px; border-radius: 3px; }
+      &.is-off { opacity: .4; }
+      &:focus-visible { box-shadow: var(--og-ring, 0 0 0 2px #2f8af9); border-radius: 4px; }
+    }
+  }
+
+  .oga-status { margin: 8px 0 0; font-size: 13px; color: var(--og-red, #ed2236); }
+}

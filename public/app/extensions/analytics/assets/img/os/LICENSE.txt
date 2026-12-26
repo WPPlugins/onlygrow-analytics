@@ -1,0 +1,7 @@
+Operating system icons: Simple Icons (https://simpleicons.org), version 16.34.0.
+License: CC0 1.0 Universal (public domain dedication).
+Each file keeps its <title>; the fill color is the brand color listed by Simple Icons.
+Brand names and logos are trademarks of their respective owners.
+
+Exceptions (not in Simple Icons): windows.svg, ipados.svg and playstation.svg are drawn for this plugin and
+released under CC0 1.0 (neutral gray, generic shapes).

@@ -1,0 +1,17 @@
+{
+  "id": "diagnose",
+  "title": "{{analytics.nav.t_diagnose}}",
+  "keepAlive": false,
+  "scripts": [
+    "extensions/analytics/assets/js/lib/api.js",
+    "extensions/analytics/assets/js/lib/format.js",
+    "extensions/analytics/assets/js/tools/diagnose.js"
+  ],
+  "onLoad": "ogAnalyticsDiagnose.mount",
+  "children": [
+    {
+      "type": "html",
+      "html": "<div class='oga-diag' data-oga-diag><p class='og-text-muted'>{{analytics.tools.diagnose.loading}}</p></div>"
+    }
+  ]
+}

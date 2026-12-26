@@ -1,0 +1,37 @@
+
+.og-checklist-from { margin: var(--og-space-md) 0; }
+
+.og-checklist-item {
+  border: 1px solid var(--og-border);
+  border-radius: var(--og-radius);
+  background: var(--og-surface);
+  padding: var(--og-space-sm) var(--og-space-md);
+  margin-bottom: var(--og-space-sm);
+}
+.og-checklist-item:last-child { margin-bottom: 0; }
+
+.og-checklist-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--og-space-sm);
+  cursor: pointer;
+  margin: 0;
+}
+.og-checklist-head input { margin-top: var(--og-3); flex: 0 0 auto; }
+.og-checklist-info  { display: flex; flex-direction: column; gap: var(--og-2); }
+.og-checklist-title { font-weight: 500; }
+.og-checklist-desc  { color: var(--og-faint); font-size: .85rem; line-height: 1.35; }
+
+.og-checklist-switch { display: flex; flex-direction: column; gap: var(--og-checklist-gap); margin: var(--og-checklist-mt) 0 0; }
+.og-checklist-switch .og-checklist-item { border: 0; background: none; padding: 0; margin: 0; }
+.og-checklist-switch .og-checklist-head { align-items: center; gap: var(--og-space-ms); }
+.og-checklist-switch .og-checklist-head input { margin-top: 0; }
+.og-checklist-switch .og-checklist-title { font-weight: inherit; }
+.og-checklist-switch .og-checklist-info { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: var(--og-space-sm); }
+.og-checklist-switch .og-checklist-opts:not(:empty) { border-top: 0; padding: 0 var(--og-setting-px); }
+
+.og-checklist-opts:not(:empty) {
+  margin-top: var(--og-space-sm);
+  padding-top: var(--og-space-sm);
+  border-top: 1px solid var(--og-border);
+}

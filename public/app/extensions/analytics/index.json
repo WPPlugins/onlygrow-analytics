@@ -1,0 +1,170 @@
+{
+  "slug": "analytics",
+  "name": "Analytics",
+  "enabled": true,
+  "menu": [
+    {
+      "id": "dashboard",
+      "label": "{{analytics.nav.dashboard}}",
+      "icon": "bar-chart",
+      "view": "analytics/dashboard",
+      "order": 10
+    },
+    {
+      "id": "reports",
+      "label": "{{analytics.nav.reports}}",
+      "icon": "file-text",
+      "children": [
+        {
+          "id": "visitors",
+          "label": "{{analytics.nav.r_visitors}}",
+          "icon": "users",
+          "view": "analytics/reports/visitors-build",
+          "order": 10
+        },
+        {
+          "id": "geo",
+          "label": "{{analytics.nav.r_geo}}",
+          "icon": "map-pin",
+          "view": "analytics/reports/geo-build",
+          "order": 12
+        },
+        {
+          "id": "devices",
+          "label": "{{analytics.nav.r_devices}}",
+          "icon": "grid",
+          "view": "analytics/reports/devices-build",
+          "order": 14
+        },
+        {
+          "id": "pages",
+          "label": "{{analytics.nav.r_pages}}",
+          "icon": "file-text",
+          "view": "analytics/reports/pages-build",
+          "order": 20
+        },
+        {
+          "id": "entry-pages",
+          "label": "{{analytics.nav.r_entry_pages}}",
+          "icon": "link",
+          "view": "analytics/reports/entry-pages-build",
+          "order": 30
+        },
+        {
+          "id": "content",
+          "label": "{{analytics.nav.r_content}}",
+          "icon": "folder",
+          "view": "analytics/reports/content-build",
+          "order": 50
+        },
+        {
+          "id": "times",
+          "label": "{{analytics.nav.r_times}}",
+          "icon": "clock",
+          "view": "analytics/reports/times-build",
+          "order": 55
+        },
+        {
+          "id": "sources",
+          "label": "{{analytics.nav.r_sources}}",
+          "icon": "search",
+          "view": "analytics/reports/sources-build",
+          "order": 60
+        }
+      ],
+      "order": 20
+    },
+    {
+      "id": "tools",
+      "label": "{{analytics.nav.tools}}",
+      "icon": "hammer",
+      "zone": "foot",
+      "can": "analytics.manage",
+      "children": [
+        {
+          "id": "family",
+          "label": "{{analytics.nav.t_family}}",
+          "icon": "star",
+          "view": "analytics/tools/family"
+        },
+        {
+          "id": "diagnose",
+          "label": "{{analytics.nav.t_diagnose}}",
+          "icon": "activity",
+          "view": "analytics/tools/diagnose"
+        },
+        {
+          "id": "export",
+          "label": "{{analytics.nav.t_export}}",
+          "icon": "download",
+          "view": "analytics/tools/export"
+        },
+        {
+          "id": "history",
+          "label": "{{analytics.nav.t_history}}",
+          "icon": "upload",
+          "view": "analytics/tools/history"
+        },
+        {
+          "id": "defaults",
+          "label": "{{analytics.nav.t_defaults}}",
+          "icon": "refresh",
+          "view": "analytics/tools/defaults"
+        },
+        {
+          "id": "delete",
+          "label": "{{analytics.nav.t_delete}}",
+          "icon": "trash",
+          "view": "analytics/tools/delete"
+        }
+      ],
+      "order": 10
+    },
+    {
+      "id": "settings",
+      "label": "{{analytics.nav.settings}}",
+      "icon": "settings",
+      "zone": "foot",
+      "children": [
+        {
+          "id": "design",
+          "label": "{{analytics.nav.design}}",
+          "icon": "layers",
+          "view": "analytics/settings/design"
+        },
+        {
+          "id": "track",
+          "label": "{{analytics.nav.track}}",
+          "icon": "activity",
+          "view": "analytics/settings/track"
+        },
+        {
+          "id": "tracking",
+          "label": "{{analytics.nav.tracking}}",
+          "icon": "eye-off",
+          "view": "analytics/settings/tracking"
+        },
+        {
+          "id": "data",
+          "label": "{{analytics.nav.data}}",
+          "icon": "box",
+          "view": "analytics/settings/data"
+        },
+        {
+          "id": "wp-admin",
+          "label": "{{analytics.nav.wp_admin}}",
+          "icon": "list",
+          "view": "analytics/settings/wp-admin"
+        },
+        {
+          "id": "info",
+          "label": "{{analytics.nav.info}}",
+          "icon": "info",
+          "view": "analytics/settings/info"
+        }
+      ],
+      "order": 20,
+      "can": "analytics.manage"
+    }
+  ]
+}

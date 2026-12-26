@@ -1,0 +1,5 @@
+.og-analytics-app {
+  & .oga-health { display: flex; align-items: center; gap: var(--og-space-sm); flex-wrap: wrap; margin: 0 0 var(--og-space-md) var(--og-space-lg); }
+  & .oga-health p { margin: 0; flex: 1 1 260px; }
+  & .oga-health a { font-weight: 600; white-space: nowrap; }
+}

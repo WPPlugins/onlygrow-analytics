@@ -1,0 +1,46 @@
+
+:is(#og-analytics-app, .og-instance[data-og-slug="onlygrow-analytics"][data-theme]) {
+  & .og-btn-group-i.is-on,
+  & .og-btn-group-i:has(> .og-btn-group-radio:checked) {
+    box-shadow: inset 0 0 0 1px var(--og-primary);
+  }
+  &:not([data-mode="dark"]) .og-btn-group-i { --og-btn-bg-hover: var(--og-analytics-wp-tint); }
+  &:not([data-mode="dark"]) .og-btn-group-i:hover { color: var(--og-analytics-wp-dark); }
+  &:not([data-mode="dark"]) .og-btn-group-i.is-on,
+  &:not([data-mode="dark"]) .og-btn-group-i:has(> .og-btn-group-radio:checked) {
+    background: var(--og-analytics-wp-tint); color: var(--og-fg); font-weight: 400;
+    box-shadow: inset 0 0 0 1px var(--og-analytics-wp-dark);
+  }
+  &:not([data-mode="dark"]) .og-btn-group-i.is-on:hover,
+  &:not([data-mode="dark"]) .og-btn-group-i:has(> .og-btn-group-radio:checked):hover { color: var(--og-analytics-wp-dark); }
+}
+
+#og-analytics-app:not([data-mode="dark"]) .og-btn-primary,
+.og-instance[data-og-slug="onlygrow-analytics"][data-theme]:not([data-mode="dark"]) .og-btn-primary {
+  --og-btn-bg: transparent;
+  --og-btn-fg: var(--og-analytics-wp);
+  --og-btn-bd: var(--og-analytics-wp);
+  --og-btn-bg-hover: var(--og-analytics-wp-tint);
+  --og-btn-fg-hover: var(--og-analytics-wp-dark);
+  --og-btn-bd-hover: var(--og-analytics-wp-dark);
+}
+
+#og-analytics-app:not([data-mode="dark"]) .og-btn-outline,
+.og-instance[data-og-slug="onlygrow-analytics"][data-theme]:not([data-mode="dark"]) .og-btn-outline {
+  --og-btn-bg: transparent;
+  --og-btn-fg: var(--og-muted);
+  --og-btn-bd: var(--og-analytics-btn-line);
+  --og-btn-bg-hover: var(--og-analytics-wp-tint);
+  --og-btn-fg-hover: var(--og-analytics-wp-dark);
+  --og-btn-bd-hover: var(--og-analytics-wp-dark);
+}
+
+#og-analytics-app:not([data-mode="dark"]) .og-btn.oga-btn-lit,
+.og-instance[data-og-slug="onlygrow-analytics"][data-theme]:not([data-mode="dark"]) .og-btn.oga-btn-lit {
+  --og-btn-bg: var(--og-analytics-wp-tint);
+  --og-btn-fg: var(--og-fg);
+  --og-btn-bd: var(--og-analytics-wp-dark);
+  --og-btn-bg-hover: rgba(var(--wp-admin-theme-color--rgb, 56, 88, 233), .08);
+  --og-btn-fg-hover: var(--og-analytics-wp-dark);
+  --og-btn-bd-hover: var(--og-analytics-wp-dark);
+}

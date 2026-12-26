@@ -1,0 +1,38 @@
+.og-menu-anchor { position: absolute; width: 0; height: 0; }
+.og-menu-pop {
+  --og-menu-bg:     var(--og-surface);
+  --og-menu-bd:     var(--og-border);
+  --og-menu-radius: var(--og-input-radius);
+  --og-menu-shadow: var(--og-shadow-md);
+  --og-menu-row-py: 6px;
+  --og-menu-active: color-mix(in oklch, var(--og-primary) 14%, transparent);
+  position: absolute; z-index: 60; top: 0; left: 0;
+  width: max-content; min-width: 190px; max-width: min(320px, calc(100vw - 16px)); max-height: min(60vh, 420px); overflow-y: auto;
+  background: var(--og-menu-bg); border: 1px solid var(--og-menu-bd); border-radius: var(--og-menu-radius);
+  box-shadow: var(--og-menu-shadow); color: var(--og-fg); text-align: left; outline: none;
+}
+.og-menu-pop[hidden] { display: none; }
+.og-menu-list { list-style: none; margin: 0; padding: 4px; }
+.og-menu-item {
+  display: flex; align-items: center; gap: var(--og-space-sm);
+  padding: var(--og-menu-row-py) var(--og-space-sm); border-radius: 4px; cursor: pointer; user-select: none; white-space: nowrap;
+  transition: background-color .08s ease;
+}
+.og-menu-item.is-active { background: var(--og-menu-active); }
+.og-menu-item.is-disabled { opacity: .45; cursor: not-allowed; }
+.og-menu-item.is-danger { color: var(--og-error); }
+.og-menu-ico { display: inline-flex; flex-shrink: 0; color: var(--og-muted); }
+.og-menu-item.is-danger .og-menu-ico { color: inherit; }
+.og-menu-ico svg { width: 16px; height: 16px; }
+.og-menu-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.og-menu-desc { font-size: .82em; color: var(--og-muted); line-height: 1.35; white-space: normal; }
+.og-menu-divider { height: 1px; margin: 4px 0; background: var(--og-menu-bd); }
+.og-menu-group {
+  padding: var(--og-space-sm) var(--og-space-sm) 2px; font-size: .75em; font-weight: 700; letter-spacing: .04em;
+  text-transform: uppercase; color: var(--og-muted);
+}
+.og-menu-divider + .og-menu-group { padding-top: 4px; }
+.og-btn.is-busy { opacity: .55; pointer-events: none; cursor: progress; }
+.og-btn-caret { display: inline-flex; margin-left: calc(var(--og-space-sm) * -.4); opacity: .7; transition: transform .15s ease; }
+.og-btn-caret svg { width: 14px; height: 14px; }
+.og-btn.is-open .og-btn-caret { transform: rotate(180deg); }

@@ -1,0 +1,153 @@
+@import url('fonts.css?ver=0.2.25');
+
+.og-instance[data-theme="cobalt"] {
+  --og-blue:  #2f8af9;
+  --og-green: #30bd1b;
+  --og-amber: #f19a38;
+  --og-red:   #ed2236;
+
+  --og-base: #ffffff;
+  --og-ink:  #000000;
+  --og-surface: #f4f4f4;
+  --og-border:  #e8e8e8;
+  --og-muted:   #75757e;
+  --og-faint:   #adadb7;
+
+  --og-primary:       #000000;
+  --og-primary-hover: #2a2a2a;
+  --og-on-primary:    #ffffff;
+  --og-ring: 0 0 0 2px var(--og-blue);
+
+  --og-radius: 11px;
+  --og-font:         "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --og-font-display: var(--og-font);
+  --og-font-mono:    var(--og-font);
+  --og-fs: 14.5px;
+
+  --og-nav-bg:    #f4f4f4;
+  --og-header-bd: var(--og-border);
+
+  --og-rail-bg:        #f4f4f4;
+  --og-rail-bd:        rgba(0, 0, 0, .03);
+  --og-rail-areas:     "nav header header" "nav subnav content" "nav subnav footer";
+  --og-rail-fg:        color-mix(in oklch, #000000 75%, #f4f4f4);
+  --og-rail-active-bg: #000000;
+  --og-rail-active-fg: #f4f4f4;
+  --og-bar-bg:         #000000;
+  --og-bar-bd:         #000000;
+  --og-bar-fg:         color-mix(in oklch, #ffffff 75%, #000000);
+  --og-bar-active-bg:  #ffffff;
+  --og-bar-active-fg:  #000000;
+  --og-bar-content-radius: 22px;
+  --og-tab-radius: 11px;
+  --og-tab-press:  scale(.95);
+  --og-tab-anim:   og-tab-bounce .3s;
+  --og-bar-tab-press: scale(.9);
+  --og-bar-tab-anim:  og-tab-bounce-lg .3s;
+
+  --og-subnav-ico-bg:  rgba(0, 0, 0, .05);
+  --og-subnav-ico-bd:  rgba(0, 0, 0, .06);
+  --og-subnav-list-bg: #f4f4f4;
+
+  --og-btn-bg:       #f4f4f4;
+  --og-btn-bg-hover: #ededed;
+  --og-btn-fg:       #282828;
+  --og-btn-bd:       rgba(0, 0, 0, .06);
+  --og-btn-radius:   11px;
+  --og-btn-px:       13px;
+  --og-btn-fw:       500;
+  --og-btn-press:    0px;
+  --og-btn-press-mix: 4%;
+
+  --og-group-pad:      4px;
+  --og-group-sep:      0;
+  --og-group-i-radius: calc(var(--og-btn-radius) - 4px);
+  --og-group-on-bg:    var(--og-primary);
+  --og-group-on-fg:    var(--og-on-primary);
+  --og-group-on-fw:    var(--og-btn-fw);
+  --og-group-press:    scale(.95);
+
+  --og-input-bd:     #adadb7;
+  --og-input-focus:  #000000;
+  --og-input-radius: 11px;
+
+  --og-card-bg: #f4f4f4;
+  --og-card-bd: rgba(0, 0, 0, .06);
+
+  --og-switch-thumb:  22px;
+  --og-switch-pad:    2px;
+  --og-switch-off:    #adadb7;
+  --og-switch-on:     #000000;
+  --og-switch-ease:   .25s cubic-bezier(.53, .05, .02, 1.2);
+  --og-setting-bg:       #f4f4f4;
+  --og-setting-bg-hover: #ededed;
+  --og-setting-bd:       rgba(0, 0, 0, .06);
+  --og-setting-py:       7px;
+  --og-setting-px:       16px;
+  --og-setting-value-fs: 13px;
+
+  --og-hint-lh: 1.3;
+
+  --og-field-label-fs: 15px;
+
+  --og-form-gap:       20px;
+  --og-form-sep-w:     1px;
+  --og-form-sep-space: 20px;
+
+  --og-setting-fg: #4a4a52;
+}
+
+@media (max-width: 1024px) {
+  .og-instance[data-theme="cobalt"] { --og-setting-desc-fs: calc(var(--og-fs) - var(--og-3)); }
+}
+
+.og-instance[data-theme="cobalt"][data-mode="dark"] {
+  --og-blue:  #2a7ce1;
+  --og-green: #37aa42;
+
+  --og-base: #000000;
+  --og-ink:  #e1e1e1;
+  --og-surface: #191919;
+  --og-border:  #2a2a2a;
+  --og-muted:   #818181;
+  --og-faint:   #5a5a5a;
+
+  --og-primary:       #e1e1e1;
+  --og-primary-hover: #f9f9f9;
+  --og-on-primary:    #000000;
+
+  --og-nav-bg: #131313;
+
+  --og-rail-bg:        #131313;
+  --og-rail-bd:        rgba(255, 255, 255, .045);
+  --og-rail-fg:        color-mix(in oklch, #e1e1e1 75%, #131313);
+  --og-rail-active-bg: #e1e1e1;
+  --og-rail-active-fg: #131313;
+  --og-bar-bg:         #131313;
+  --og-bar-bd:         rgba(255, 255, 255, .04);
+  --og-bar-fg:         color-mix(in oklch, #e1e1e1 75%, #131313);
+  --og-bar-active-bg:  #e1e1e1;
+  --og-bar-active-fg:  #131313;
+
+  --og-subnav-ico-bg:  rgba(255, 255, 255, .1);
+  --og-subnav-ico-bd:  rgba(255, 255, 255, .05);
+  --og-subnav-list-bg: #191919;
+
+  --og-switch-off:          #383838;
+  --og-switch-on:           #8a8a8a;
+  --og-setting-bg:       #191919;
+  --og-setting-bg-hover: #242424;
+  --og-setting-bd:       rgba(255, 255, 255, .05);
+  --og-setting-fg:       #b8b8b8;
+
+  --og-btn-bg:       #191919;
+  --og-btn-bg-hover: #242424;
+  --og-btn-fg:       #e1e1e1;
+  --og-btn-bd:       rgba(255, 255, 255, .05);
+
+  --og-input-bd:    #383838;
+  --og-input-focus: #e1e1e1;
+
+  --og-card-bg: #191919;
+  --og-card-bd: rgba(255, 255, 255, .05);
+}

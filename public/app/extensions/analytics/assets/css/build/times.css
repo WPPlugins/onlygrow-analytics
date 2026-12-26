@@ -1,0 +1,23 @@
+.og-analytics-app {
+  --og-analytics-times-views: color-mix(in oklch, var(--og-ink, #1d2327) 35%, transparent);
+  .oga-times { padding: var(--og-analytics-card-pad, 16px); transition: opacity .2s; }
+  .oga-times.is-loading { opacity: .5; }
+  .oga-times-title { display: flex; align-items: center; justify-content: space-between; gap: var(--og-space-sm); flex-wrap: wrap;
+  .oga-times-tools { display: inline-flex; align-items: center; gap: var(--og-space-sm); }
+  .oga-times-dl { all: unset; cursor: pointer; display: inline-flex; color: var(--og-muted); line-height: 0;
+    & svg { width: 15px; height: 15px; } &:hover { color: var(--og-ink, inherit); } &:focus-visible { outline: 2px solid var(--og-primary); border-radius: 3px; } }
+    margin: 0 0 var(--og-space-sm); font-size: .8em; text-transform: uppercase; letter-spacing: .04em; color: var(--og-muted); font-weight: 600; }
+  .oga-times-legend { display: inline-flex; align-items: center; gap: 6px; text-transform: none; letter-spacing: 0; font-weight: 400; }
+  .oga-times-legend i { width: 14px; height: 3px; border-radius: 2px; margin-left: 8px; }
+  .oga-times-legend i.is-visits { background: var(--og-primary, #2271b1); }
+  .oga-times-legend i.is-views { background: var(--og-analytics-times-views); }
+  .oga-heat { width: 100%; border-collapse: separate; border-spacing: 3px; table-layout: fixed; font-size: 11px; }
+  .oga-heat th { color: var(--og-muted); font-weight: 400; text-align: center; padding: 0; }
+  .oga-heat tbody th { text-align: left; width: 3.2em; padding-right: 4px; }
+  .oga-heat td { height: 22px; border-radius: 3px; cursor: default;
+    background: color-mix(in oklch, var(--og-primary, #2271b1) calc(var(--oga-heat) * 92% + 5%), transparent); }
+  .oga-heat td:hover { outline: 2px solid var(--og-ink, #1d2327); outline-offset: -1px; }
+  .oga-heat-legend { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin: 6px 0 0; font-size: 11px; color: var(--og-muted); }
+  .oga-heat-legend i { width: 90px; height: 8px; border-radius: 4px;
+    background: linear-gradient(90deg, color-mix(in oklch, var(--og-primary, #2271b1) 5%, transparent), var(--og-primary, #2271b1)); }
+}

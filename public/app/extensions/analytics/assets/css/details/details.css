@@ -1,0 +1,23 @@
+
+.oga-detail-title { margin-right: var(--og-space-sm); white-space: nowrap; }
+.og-input.oga-detail-search { width: 260px; max-width: 50vw; }
+
+.oga-detail-table {
+  background: transparent;
+  & th { font-weight: 600; font-size: .85em; background: var(--og-bg); }
+  & th, & td { border: 0; padding: 6px var(--og-space-sm); }
+  & tbody tr:nth-child(odd) td { background: color-mix(in oklch, var(--og-ink) 4%, transparent); }
+  & tbody tr:hover td { background: color-mix(in oklch, var(--og-ink) 8%, transparent); }
+  & td:first-child { max-width: 0; min-width: 12em; width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  & th:not(:first-child), & td:not(:first-child) { padding-left: var(--og-space-md); font-variant-numeric: tabular-nums; }
+}
+.oga-detail-empty { margin: var(--og-space-md) 0; color: var(--og-muted); }
+.oga-detail-none { color: var(--og-faint); }
+
+.oga-detail-label { display: flex; align-items: center; gap: var(--og-space-xs); min-width: 0; }
+.oga-detail-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.oga-detail-label .oga-list-badge { flex: 0 0 auto; padding: 0 5px; border: 1px solid var(--og-border); border-radius: 3px; font-size: 10px; line-height: 14px; color: var(--og-muted); text-transform: uppercase; letter-spacing: .03em; }
+.oga-detail-table .oga-list-ico { flex: 0 0 auto; width: 14px; height: 14px; }
+.oga-detail-table svg.oga-list-ico { color: var(--og-muted); }
+.og-modal-layer[data-mode="dark"] .oga-list-ico.is-mono { filter: invert(1); }
+.oga-detail-table .oga-flag { width: 16px; height: 12px; border-radius: 2px; object-fit: cover; box-shadow: 0 0 0 1px color-mix(in oklch, var(--og-ink) 12%, transparent); }

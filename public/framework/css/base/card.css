@@ -1,0 +1,23 @@
+.og-card {
+  background: var(--og-card-bg);
+  border: 1px solid var(--og-card-bd);
+  border-radius: var(--og-card-radius);
+  padding: var(--og-card-pad);
+  box-shadow: var(--og-card-shadow);
+  transition: border-color .15s ease, box-shadow .15s ease,
+              transform .15s cubic-bezier(.34, 1.56, .64, 1);
+}
+.og-card:hover {
+  transform: translateY(var(--og-card-lift));
+  box-shadow: var(--og-card-shadow-hover);
+  border-color: color-mix(in oklch, var(--og-ink) 24%, var(--og-base));
+}
+
+.og-card-static:hover {
+  transform: none;
+  box-shadow: var(--og-card-shadow);
+  border-color: var(--og-card-bd);
+}
+
+.og-card-label { color: var(--og-muted); font-size: .8em; }
+.og-card-value { font-size: 1.6em; font-weight: 600; line-height: 1.1; }

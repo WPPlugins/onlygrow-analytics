@@ -1,0 +1,48 @@
+.oga-print-head { display: none; }
+
+@media print {
+  @page { size: A4 landscape; margin: 10mm; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body, #wpwrap, #wpcontent, #wpbody, #wpbody-content { background: #fff !important; margin: 0 !important; padding: 0 !important;
+    height: auto !important; min-height: 0 !important; float: none !important; }
+  html.wp-toolbar { padding-top: 0 !important; }
+  #wpadminbar, #adminmenumain, #adminmenuback, #adminmenuwrap, #wpfooter, #screen-meta, #screen-meta-links, .notice, .update-nag,
+  #wpbody-content > :not(#og-analytics-app) { display: none !important; }
+
+  #og-analytics-app { margin: 0 !important; width: auto !important; }
+  .og-analytics-app {
+    --og-shell-h: auto;
+    & .og-app { display: block !important; height: auto !important; min-height: 0 !important; overflow: visible !important; }
+    & .og-header, & .og-subnav, & .og-nav { display: none !important; }
+    & .og-content { display: block !important; height: auto !important; overflow: visible !important; max-width: none !important;
+      margin: 0 !important; padding: 0 !important; --og-analytics-content-pl: 0px;
+      zoom: .8; }
+
+    & .oga-print-head { display: block; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--og-border); }
+    & .oga-print-top { display: flex; justify-content: space-between; gap: 16px; font-size: .8em; color: var(--og-muted); }
+    & .oga-print-head h1 { margin: 2px 0 4px; font-size: 1.5em; font-weight: 600; }
+    & .oga-print-head p { margin: 0; font-size: .9em; }
+    & .oga-print-date { color: var(--og-muted); font-size: .8em !important; margin-top: 2px !important; }
+
+    & .oga-build-bar { margin: 0 0 8px !important; }
+    & .oga-build-bar .og-toolbar, & .oga-report-filters .og-filter-add, & .oga-report-filters .og-filter-pin,
+    & .oga-report-filters .og-filter-clear, & .oga-report-filters .og-filter-panel, & .oga-report-filters .og-filter-chip-x,
+    & .oga-report-filters .og-filter-replace, & .oga-times-dl { display: none !important; }
+    & .oga-report-filters:not(:has(.og-filter-chip)) { display: none !important; }
+    & .og-builder-field { margin-left: 0 !important; }
+    & .og-builder-cell:first-child .og-card--visits-chart { margin-left: 0 !important; }
+
+    & .og-toolbar-right .og-btn, & .og-widget-actions, & .og-widget .og-btn, & .og-table-foot, & .og-table-more,
+    & .og-picker-anchor, & .og-menu-anchor { display: none !important; }
+
+    & .og-cols.og-desktop-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    & .og-cols.og-desktop-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    & .og-cols.og-desktop-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+
+    & .og-table-wrap { overflow: visible !important; }
+    & .og-table { width: 100% !important; }
+    & .og-widget, & .og-card--visits-chart, & .oga-summary, & tr { break-inside: avoid; }
+    & thead { display: table-header-group; }
+    & canvas { max-width: 100% !important; height: auto !important; }
+  }
+}

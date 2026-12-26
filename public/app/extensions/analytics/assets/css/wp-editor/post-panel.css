@@ -1,0 +1,17 @@
+.og-analytics-app.oga-pp {
+  .oga-pp-total { margin: 0 0 8px; color: #50575e; font-size: 12px; & b { color: #1d2327; font-weight: 600; } }
+  .oga-legend {
+    display: flex; flex-wrap: wrap; gap: 4px 10px; margin-bottom: 6px;
+    & button {
+      all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: #50575e;
+      & i { width: 10px; height: 10px; border-radius: 2px; }
+      &.is-off { opacity: .4; }
+      &:focus-visible { box-shadow: 0 0 0 2px #2271b1; border-radius: 3px; }
+    }
+  }
+  .oga-pp-empty, .oga-pp-status { margin: 0 0 8px; color: #646970; font-size: 12px; }
+  .oga-pp-status { color: #d63638; }
+  .oga-pp-open { display: inline-block; margin-top: 8px; font-size: 12px; text-decoration: none; }
+  &.is-loading { min-height: 40px; opacity: .6; }
+  .oga-bars3d-tip { font-size: 10px; }
+}

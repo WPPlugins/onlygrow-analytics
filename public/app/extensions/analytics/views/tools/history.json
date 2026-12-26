@@ -1,0 +1,22 @@
+{
+  "id": "history",
+  "title": "{{analytics.nav.t_history}}",
+  "keepAlive": false,
+  "scripts": [
+    "extensions/analytics/assets/js/lib/api.js",
+    "extensions/analytics/assets/js/lib/format.js",
+    "extensions/analytics/assets/js/tools/history.js"
+  ],
+  "onLoad": "ogAnalyticsHistory.mount",
+  "children": [
+    {
+      "type": "section",
+      "id": "oga-history-box",
+      "title": "{{analytics.tools.history.title}}",
+      "alwaysOpen": true,
+      "children": [
+        { "type": "html", "html": "<p class='og-text-muted'>{{analytics.tools.history.intro}}</p><div class='oga-history is-loading' data-oga-history aria-busy='true'><span class='screen-reader-text'>{{analytics.tools.history.loading}}</span><span class='og-skeleton' style='width:38%'></span><span class='og-skeleton' style='width:92%'></span><span class='og-skeleton' style='width:64%'></span></div><p class='og-text-muted oga-history-note'>{{analytics.tools.history.note}}</p>" }
+      ]
+    }
+  ]
+}

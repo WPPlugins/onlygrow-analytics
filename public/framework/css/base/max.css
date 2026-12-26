@@ -1,0 +1,9 @@
+.og-max     { max-width: var(--og-max, none); }
+.og-max-xs  { max-width: var(--og-max-xs); }
+.og-max-sm  { max-width: var(--og-max-sm); }
+.og-max-md  { max-width: var(--og-max-md); }
+.og-max-lg  { max-width: var(--og-max-lg); }
+.og-max-xl  { max-width: var(--og-max-xl); }
+.og-max-2xl { max-width: var(--og-max-2xl); }
+.og-max-none { max-width: none; }
+.og-max-center { margin-inline: auto; }

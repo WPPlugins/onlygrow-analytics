@@ -1,0 +1,365 @@
+{
+  "id": "dashboard",
+  "title": "{{analytics.dashboard.title}}",
+  "scripts": [
+    "extensions/analytics/assets/js/lib/api.js",
+    "extensions/analytics/assets/js/lib/format.js",
+    "extensions/analytics/assets/js/charts/bars3d.js",
+    "extensions/analytics/assets/js/dashboard/visits-chart.js",
+    "extensions/analytics/assets/js/dashboard/summary.js",
+    "extensions/analytics/assets/js/dashboard/list-widget.js",
+    "extensions/analytics/assets/js/dashboard/pages.js",
+    "extensions/analytics/assets/js/dashboard/sources.js",
+    "extensions/analytics/assets/js/dashboard/devices.js",
+    "extensions/analytics/assets/js/dashboard/geo.js",
+    "extensions/analytics/assets/js/dashboard/geo-map.js",
+    "extensions/analytics/assets/js/details/details.js",
+    "extensions/analytics/assets/js/lib/visitor.js",
+    "extensions/analytics/assets/js/reports/visitors-recent.js",
+    "extensions/analytics/assets/js/dashboard/online-visitors.js",
+    "extensions/analytics/assets/js/dashboard/health.js",
+    "extensions/analytics/assets/js/dashboard/dashboard.js"
+  ],
+  "onLoad": "ogAnalyticsDashboard.mount",
+  "children": [
+    {
+      "type": "html",
+      "html": "<div data-oga-health hidden></div>"
+    },
+    {
+      "type": "html",
+      "html": "<div class='og-cols og-desktop-4 og-tablet-4 og-mobile-2 og-cols-flush oga-summary' data-oga-summary><div class='og-card oga-summary-online'><div class='og-card-value'><span data-oga-stat='online'>0</span></div><div class='og-card-label'>{{analytics.summary.online}}</div></div><div class='og-card'><div class='og-card-value'><span data-oga-stat='views'>–</span></div><div class='og-card-label'>{{analytics.summary.views}}</div></div><div class='og-card'><div class='og-card-value'><span data-oga-stat='visits'>–</span></div><div class='og-card-label'>{{analytics.summary.visits}}</div></div><div class='og-card'><div class='og-card-value'><span data-oga-stat='unique'>–</span></div><div class='og-card-label'>{{analytics.summary.unique}}</div></div><div class='og-card'><div class='og-card-value'><span data-oga-stat='first'>–</span> <small data-oga-stat='first_pct'></small></div><div class='og-card-label'>{{analytics.summary.first}}</div></div><div class='og-card'><div class='og-card-value'><span data-oga-stat='avg_duration'>–</span></div><div class='og-card-label'>{{analytics.summary.avg_duration}}</div></div><div class='og-card'><div class='og-card-value'><span data-oga-stat='pages_per_visit'>–</span></div><div class='og-card-label'>{{analytics.summary.pages_per_visit}}</div></div><div class='og-card oga-summary-bounce'><div class='og-card-value'><span data-oga-stat='bounce_rate'>–</span></div><div class='og-card-label'>{{analytics.summary.bounce_rate}}</div></div></div>"
+    },
+    {
+      "type": "card",
+      "id": "visits-chart",
+      "static": true,
+      "children": [
+        {
+          "type": "toolbar",
+          "id": "visits-chart-bar",
+          "left": [
+            {
+              "type": "html",
+              "html": "<div class='oga-legend' data-oga-legend></div>"
+            }
+          ],
+          "right": [
+            {
+              "type": "button-group",
+              "id": "visits-period",
+              "value": "today",
+              "size": "sm",
+              "variant": "solid",
+              "onChange": "ogAnalyticsDashboard.period",
+              "options": [
+                {
+                  "value": "today",
+                  "label": "{{analytics.chart.period_today}}"
+                },
+                {
+                  "value": "d7",
+                  "label": "{{analytics.chart.period_d7}}"
+                },
+                {
+                  "value": "d15",
+                  "label": "{{analytics.chart.period_d15}}"
+                },
+                {
+                  "value": "custom",
+                  "icon": "calendar",
+                  "title": "{{analytics.chart.period_custom}}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "html",
+          "html": "<div data-oga-chart></div><p class='oga-status' data-oga-status hidden></p>"
+        }
+      ]
+    },
+    {
+      "type": "card",
+      "id": "online-visitors",
+      "static": true,
+      "class": "oga-recent oga-online",
+      "children": [
+        {
+          "type": "html",
+          "html": "<div class='oga-recent-head'><h3>{{analytics.online.title}}</h3><span class='oga-online-count' data-oga-online-count></span></div>"
+        },
+        {
+          "type": "datatable",
+          "id": "online-visitors-table",
+          "class": "og-table-flat oga-recent-table",
+          "paginate": { "mode": "local", "size": 15 },
+          "skeleton": 3,
+          "empty": "{{analytics.online.empty}}",
+          "load": "ogAnalyticsOnlineVisitors.load",
+          "columns": [
+            {
+              "key": "at",
+              "label": "{{analytics.online.col_arrived}}",
+              "format": "ogAnalyticsVisitorsRecent.time"
+            },
+            {
+              "key": "place",
+              "label": "{{analytics.reports.visitors.col_place}}",
+              "format": "ogAnalyticsVisitorsRecent.place"
+            },
+            {
+              "key": "device",
+              "label": "{{analytics.reports.visitors.col_device}}",
+              "format": "ogAnalyticsVisitorsRecent.device"
+            },
+            {
+              "key": "source",
+              "label": "{{analytics.reports.visitors.col_source}}",
+              "format": "ogAnalyticsVisitorsRecent.source"
+            },
+            {
+              "key": "page",
+              "label": "{{analytics.online.col_page}}",
+              "format": "ogAnalyticsOnlineVisitors.page"
+            },
+            {
+              "key": "pages",
+              "label": "{{analytics.reports.visitors.col_pages}}",
+              "align": "right"
+            },
+            {
+              "key": "duration",
+              "label": "{{analytics.reports.visitors.col_duration}}",
+              "align": "right",
+              "format": "ogAnalyticsOnlineVisitors.duration"
+            },
+            {
+              "key": "kind",
+              "label": "",
+              "format": "ogAnalyticsVisitorsRecent.kind"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "widgets",
+      "id": "dashboard-widgets",
+      "breakpoints": {
+        "1250": 3,
+        "600": 2
+      },
+      "draggable": false,
+      "items": [
+        {
+          "id": "sources",
+          "actions": [
+            {
+              "type": "button",
+              "icon": "expand",
+              "variant": "ghost",
+              "size": "sm",
+              "title": "{{analytics.sources.expand}}",
+              "onClick": "ogAnalyticsSources.expand"
+            }
+          ],
+          "tabs": [
+            {
+              "id": "sources",
+              "label": "{{analytics.sources.tab_sources}}",
+              "onLoad": "ogAnalyticsSources.open",
+              "children": [
+                {
+                  "type": "html",
+                  "html": "<div data-oga-list='sources'></div>"
+                }
+              ]
+            },
+            {
+              "id": "channels",
+              "label": "{{analytics.sources.tab_channels}}",
+              "onLoad": "ogAnalyticsSources.open",
+              "children": [
+                {
+                  "type": "html",
+                  "html": "<div data-oga-list='channels'></div>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pages",
+          "actions": [
+            {
+              "type": "button",
+              "icon": "expand",
+              "variant": "ghost",
+              "size": "sm",
+              "title": "{{analytics.pages.expand}}",
+              "onClick": "ogAnalyticsPages.expand"
+            }
+          ],
+          "tabs": [
+            {
+              "id": "top",
+              "label": "{{analytics.pages.tab_top}}",
+              "onLoad": "ogAnalyticsPages.open",
+              "children": [
+                {
+                  "type": "html",
+                  "html": "<div data-oga-list='top'></div>"
+                }
+              ]
+            },
+            {
+              "id": "entry",
+              "label": "{{analytics.pages.tab_entry}}",
+              "onLoad": "ogAnalyticsPages.open",
+              "children": [
+                {
+                  "type": "html",
+                  "html": "<div data-oga-list='entry'></div>"
+                }
+              ]
+            },
+            {
+              "id": "exit",
+              "label": "{{analytics.pages.tab_exit}}",
+              "onLoad": "ogAnalyticsPages.open",
+              "children": [
+                {
+                  "type": "html",
+                  "html": "<div data-oga-list='exit'></div>"
+                }
+              ]
+            },
+            {
+              "id": "notfound",
+              "label": "{{analytics.pages.tab_notfound}}",
+              "onLoad": "ogAnalyticsPages.open",
+              "children": [
+                {
+                  "type": "html",
+                  "html": "<div data-oga-list='notfound'></div>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "devices",
+          "actions": [
+            {
+              "type": "button",
+              "icon": "expand",
+              "variant": "ghost",
+              "size": "sm",
+              "title": "{{analytics.devices.expand}}",
+              "onClick": "ogAnalyticsDevices.expand"
+            }
+          ],
+          "tabs": [
+            {
+              "id": "os",
+              "label": "<span data-og-tooltip='{{analytics.devices.tab_os}}' data-og-tooltip-placement='bottom'>{{analytics.devices.tab_os_short}}</span>",
+              "onLoad": "ogAnalyticsDevices.open",
+              "children": [
+                {
+                  "type": "html",
+                  "html": "<div data-oga-list='os'></div>"
+                }
+              ]
+            },
+            {
+              "id": "browsers",
+              "label": "{{analytics.devices.tab_browsers}}",
+              "onLoad": "ogAnalyticsDevices.open",
+              "children": [
+                {
+                  "type": "html",
+                  "html": "<div data-oga-list='browsers'></div>"
+                }
+              ]
+            },
+            {
+              "id": "devices",
+              "label": "{{analytics.devices.tab_devices}}",
+              "onLoad": "ogAnalyticsDevices.open",
+              "children": [
+                {
+                  "type": "html",
+                  "html": "<div data-oga-list='devices'></div>"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "geo",
+          "actions": [
+            {
+              "type": "button",
+              "icon": "expand",
+              "variant": "ghost",
+              "size": "sm",
+              "title": "{{analytics.geo.expand}}",
+              "onClick": "ogAnalyticsGeo.expand"
+            }
+          ],
+          "tabs": [
+            {
+              "id": "map",
+              "label": "{{analytics.geo.tab_map}}",
+              "onLoad": "ogAnalyticsGeoMap.open",
+              "children": [
+                {
+                  "type": "html",
+                  "html": "<div class='oga-map' data-oga-map></div>"
+                }
+              ]
+            },
+            {
+              "id": "countries",
+              "label": "{{analytics.geo.tab_countries}}",
+              "onLoad": "ogAnalyticsGeo.open",
+              "children": [
+                {
+                  "type": "html",
+                  "html": "<div data-oga-list='countries'></div>"
+                }
+              ]
+            },
+            {
+              "id": "regions",
+              "label": "{{analytics.geo.tab_regions}}",
+              "onLoad": "ogAnalyticsGeo.open",
+              "children": [
+                {
+                  "type": "html",
+                  "html": "<div data-oga-list='regions'></div>"
+                }
+              ]
+            },
+            {
+              "id": "cities",
+              "label": "{{analytics.geo.tab_cities}}",
+              "onLoad": "ogAnalyticsGeo.open",
+              "children": [
+                {
+                  "type": "html",
+                  "html": "<div data-oga-list='cities'></div>"
+                }
+              ]
+            }
+          ],
+          "span": {
+            "1250": 2
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+.oga-spam { display: flex; flex-direction: column; gap: var(--og-space-sm); }
+.oga-spam.is-loading { opacity: .6; }
+.oga-spam-intro { margin: 0; line-height: 1.5; }
+.oga-spam-off { margin: 0; color: var(--og-red, #c62828); }
+.oga-spam-meta {
+  background: transparent; font-size: calc(var(--og-fs) - var(--og-2));
+  & td { border: 0; padding: 3px var(--og-space-sm) 3px 0; }
+  & td:first-child { color: var(--og-muted); white-space: nowrap; width: 1%; padding-right: var(--og-space-md); }
+}
+.og-input.oga-spam-search { width: 100%; }
+.oga-spam-n { margin: 0; color: var(--og-muted); font-size: calc(var(--og-fs) - var(--og-2)); }
+.oga-spam-list {
+  margin: 0; max-height: 40dvh; overflow: auto; padding: var(--og-space-sm);
+  background: color-mix(in oklch, var(--og-ink) 4%, transparent); border-radius: var(--og-radius);
+  font-size: calc(var(--og-fs) - var(--og-2)); line-height: 1.6; white-space: pre;
+}

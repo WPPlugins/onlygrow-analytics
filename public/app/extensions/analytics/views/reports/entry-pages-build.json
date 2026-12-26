@@ -1,0 +1,106 @@
+{
+  "id": "entry-pages-build",
+  "title": "{{analytics.nav.r_entry_pages}}",
+  "keepAlive": true,
+  "scripts": [
+    "extensions/analytics/assets/js/lib/api.js",
+    "extensions/analytics/assets/js/lib/format.js",
+    "extensions/analytics/assets/js/charts/bars3d.js",
+    "extensions/analytics/assets/js/charts/lines.js",
+    "extensions/analytics/assets/js/dashboard/visits-chart.js",
+    "extensions/analytics/assets/js/dashboard/summary.js",
+    "extensions/analytics/assets/js/dashboard/list-widget.js",
+    "extensions/analytics/assets/js/dashboard/geo.js",
+    "extensions/analytics/assets/js/dashboard/geo-map.js",
+    "extensions/analytics/assets/js/dashboard/devices.js",
+    "extensions/analytics/assets/js/dashboard/sources.js",
+    "extensions/analytics/assets/js/dashboard/pages.js",
+    "extensions/analytics/assets/js/details/details.js",
+    "extensions/analytics/assets/js/lib/visitor.js",
+    "extensions/analytics/assets/js/reports/visitors-recent.js",
+    "extensions/analytics/assets/js/reports/visitor-lists.js",
+    "extensions/analytics/assets/js/reports/list-table.js",
+    "extensions/analytics/assets/js/reports/pages-table.js",
+    "extensions/analytics/assets/js/reports/device-cards.js",
+    "extensions/analytics/assets/js/reports/report-filters.js",
+    "extensions/analytics/assets/js/reports/report.js",
+    "extensions/analytics/assets/js/build/elements.js",
+    "extensions/analytics/assets/js/build/summary.js",
+    "extensions/analytics/assets/js/build/chart.js",
+    "extensions/analytics/assets/js/build/lists.js",
+    "extensions/analytics/assets/js/build/visits.js",
+    "extensions/analytics/assets/js/build/tables.js",
+    "extensions/analytics/assets/js/build/text.js",
+    "extensions/analytics/assets/js/build/times.js",
+    "extensions/analytics/assets/js/reports/build-report.js",
+    "extensions/analytics/assets/js/reports/entry-pages-build.js"
+  ],
+  "onLoad": "ogAnalyticsReportEntryPagesBuild.mount",
+  "children": [
+    {
+      "type": "card",
+      "id": "entry-pages-build-bar",
+      "static": true,
+      "class": "oga-build-bar",
+      "children": [
+        {
+          "type": "toolbar",
+          "id": "entry-pages-build-bar-tools",
+          "left": [
+            {
+              "type": "html",
+              "html": "<p class='oga-build-intro' data-oga-build-intro></p>"
+            }
+          ],
+          "right": [
+            {
+              "type": "button-group",
+              "id": "entry-pages-build-period",
+              "value": "today",
+              "size": "sm",
+              "variant": "solid",
+              "onChange": "ogAnalyticsReportEntryPagesBuild.period",
+              "options": [
+                {
+                  "value": "today",
+                  "label": "{{analytics.chart.period_today}}"
+                },
+                {
+                  "value": "d7",
+                  "label": "{{analytics.chart.period_d7}}"
+                },
+                {
+                  "value": "d15",
+                  "label": "{{analytics.chart.period_d15}}"
+                },
+                {
+                  "value": "custom",
+                  "icon": "calendar",
+                  "title": "{{analytics.chart.period_custom}}"
+                },
+                {
+                  "action": "ogAnalyticsReportEntryPagesBuild.print",
+                  "icon": "printer",
+                  "title": "{{analytics.build.print}}",
+                  "class": "oga-print-btn"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "html",
+          "html": "<div class='oga-build-scene' data-oga-scene></div>"
+        }
+      ]
+    },
+    {
+      "type": "builder",
+      "id": "oga-build-entry-pages",
+      "mode": "live",
+      "value": "ogAnalyticsReportEntryPagesBuild.LAYOUT",
+      "elements": "ogAnalyticsBuild.elements",
+      "categories": "ogAnalyticsBuild.categories"
+    }
+  ]
+}

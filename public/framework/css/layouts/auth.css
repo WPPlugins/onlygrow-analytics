@@ -1,0 +1,22 @@
+.og-layout-auth {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--og-bg);
+  padding: var(--og-space-lg);
+  box-sizing: border-box;
+}
+
+.og-layout-auth .og-content {
+  width: 100%;
+  max-width: 380px;
+  padding: 0;
+  overflow: visible;
+}
+
+.og-layout-auth .og-auth-card { width: 100%; }
+
+.og-auth-head { margin-bottom: var(--og-space-lg); text-align: center; }
+.og-auth-head h2 { margin: 0 0 calc(var(--og-space) * 0.5); font-size: 1.4em; }
+.og-auth-head p  { margin: 0; color: var(--og-muted); font-size: 0.9em; }

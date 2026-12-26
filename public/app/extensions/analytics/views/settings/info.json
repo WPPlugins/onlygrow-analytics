@@ -1,0 +1,18 @@
+{
+  "id": "info",
+  "title": "{{analytics.settings.info.title}}",
+  "keepAlive": false,
+  "scripts": [
+    "extensions/analytics/assets/js/lib/api.js",
+    "extensions/analytics/assets/js/lib/format.js",
+    "extensions/analytics/assets/js/settings/info.js",
+    "extensions/analytics/assets/js/settings/spam-list.js"
+  ],
+  "onLoad": "ogAnalyticsInfo.mount",
+  "children": [
+    {
+      "type": "html",
+      "html": "<div class='oga-info' data-oga-info><p class='og-text-muted'>{{analytics.settings.info.loading}}</p></div>"
+    }
+  ]
+}

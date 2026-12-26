@@ -1,0 +1,221 @@
+{
+  "type": "card",
+  "id": "pages-build-table",
+  "static": true,
+  "class": "oga-recent",
+  "children": [
+    {
+      "type": "toolbar",
+      "id": "pages-build-table-bar",
+      "left": [
+        {
+          "type": "html",
+          "html": "<h3 class='oga-lt-title'>{{analytics.reports.pages.all}}</h3>"
+        }
+      ],
+      "right": [
+        {
+          "type": "button",
+          "icon": "download",
+          "size": "sm",
+          "variant": "ghost",
+          "title": "{{analytics.reports.download}}",
+          "data": {
+            "export": "pages-build-table-dt"
+          }
+        },
+        {
+          "type": "button",
+          "icon": "columns",
+          "size": "sm",
+          "variant": "ghost",
+          "title": "{{analytics.reports.columns}}",
+          "data": {
+            "cols": "pages-build-table-dt"
+          }
+        }
+      ]
+    },
+    {
+      "type": "datatable",
+      "id": "pages-build-table-dt",
+      "class": "og-table-flat oga-recent-table oga-pages-table",
+      "skeleton": 15,
+      "empty": "{{analytics.reports.pages.empty}}",
+      "load": "ogAnalyticsPagesBuildTable.load",
+      "columns": [
+        {
+          "key": "path",
+          "label": "{{analytics.reports.pages.col_page}}",
+          "format": "ogAnalyticsPagesBuildTable.page",
+          "fixed": true,
+          "csv": "ogAnalyticsPagesBuildTable.csvPage"
+        },
+        {
+          "key": "type",
+          "label": "{{analytics.reports.pages.col_type}}",
+          "format": "ogAnalyticsPagesBuildTable.type",
+          "group": "wordpress",
+          "csv": "ogAnalyticsPagesBuildTable.csvType"
+        },
+        {
+          "key": "n",
+          "label": "{{analytics.details.m_visits}}",
+          "align": "right",
+          "format": "ogAnalyticsPagesBuildTable.n",
+          "sortable": true,
+          "group": "basic",
+          "csv": "ogAnalyticsPagesBuildTable.csvN"
+        },
+        {
+          "key": "visitors",
+          "label": "{{analytics.details.m_visitors}}",
+          "align": "right",
+          "format": "ogAnalyticsPagesBuildTable.metric",
+          "sortable": true,
+          "group": "basic",
+          "csv": "ogAnalyticsPagesBuildTable.csvMetric"
+        },
+        {
+          "key": "views",
+          "label": "{{analytics.details.m_views}}",
+          "align": "right",
+          "format": "ogAnalyticsPagesBuildTable.metric",
+          "sortable": true,
+          "group": "basic",
+          "csv": "ogAnalyticsPagesBuildTable.csvMetric"
+        },
+        {
+          "key": "entries",
+          "label": "{{analytics.details.m_entries}}",
+          "align": "right",
+          "format": "ogAnalyticsPagesBuildTable.metric",
+          "sortable": true,
+          "group": "basic",
+          "csv": "ogAnalyticsPagesBuildTable.csvMetric"
+        },
+        {
+          "key": "exits",
+          "label": "{{analytics.details.m_exits}}",
+          "align": "right",
+          "format": "ogAnalyticsPagesBuildTable.metric",
+          "sortable": true,
+          "group": "basic",
+          "csv": "ogAnalyticsPagesBuildTable.csvMetric"
+        },
+        {
+          "key": "avg_time",
+          "label": "{{analytics.details.m_avg_time}}",
+          "align": "right",
+          "format": "ogAnalyticsPagesBuildTable.metric",
+          "sortable": true,
+          "group": "behavior",
+          "csv": "ogAnalyticsPagesBuildTable.csvMetric"
+        },
+        {
+          "key": "page_bounce",
+          "label": "{{analytics.details.m_page_bounce}}",
+          "align": "right",
+          "format": "ogAnalyticsPagesBuildTable.metric",
+          "sortable": true,
+          "group": "behavior",
+          "csv": "ogAnalyticsPagesBuildTable.csvMetric"
+        },
+        {
+          "key": "exit_rate",
+          "label": "{{analytics.details.m_exit_rate}}",
+          "align": "right",
+          "format": "ogAnalyticsPagesBuildTable.metric",
+          "sortable": true,
+          "group": "behavior",
+          "hidden": true,
+          "csv": "ogAnalyticsPagesBuildTable.csvMetric"
+        },
+        {
+          "key": "author",
+          "label": "{{analytics.reports.pages.col_author}}",
+          "format": "ogAnalyticsPagesBuildTable.text",
+          "group": "wordpress",
+          "hidden": true,
+          "csv": "ogAnalyticsPagesBuildTable.csvText"
+        },
+        {
+          "key": "category",
+          "label": "{{analytics.reports.pages.col_category}}",
+          "format": "ogAnalyticsPagesBuildTable.text",
+          "group": "wordpress",
+          "hidden": true,
+          "csv": "ogAnalyticsPagesBuildTable.csvText"
+        },
+        {
+          "key": "published",
+          "label": "{{analytics.reports.pages.col_published}}",
+          "format": "ogAnalyticsPagesBuildTable.published",
+          "group": "wordpress",
+          "hidden": true,
+          "csv": "ogAnalyticsPagesBuildTable.csvText"
+        },
+        {
+          "key": "comments",
+          "label": "{{analytics.reports.pages.col_comments}}",
+          "align": "right",
+          "format": "ogAnalyticsPagesBuildTable.comments",
+          "group": "wordpress",
+          "hidden": true,
+          "csv": "ogAnalyticsPagesBuildTable.csvNum"
+        },
+        {
+          "key": "g_visits",
+          "label": "{{analytics.details.m_g_visits}}",
+          "align": "right",
+          "format": "ogAnalyticsPagesBuildTable.metric",
+          "csv": "ogAnalyticsPagesBuildTable.csvMetric",
+          "sortable": true,
+          "group": "growth",
+          "hidden": true
+        },
+        {
+          "key": "g_views",
+          "label": "{{analytics.details.m_g_views}}",
+          "align": "right",
+          "format": "ogAnalyticsPagesBuildTable.metric",
+          "csv": "ogAnalyticsPagesBuildTable.csvMetric",
+          "sortable": true,
+          "group": "growth",
+          "hidden": true
+        }
+      ],
+      "paginate": {
+        "mode": "api",
+        "size": 15
+      },
+      "columnPicker": {
+        "button": "[data-cols=\"pages-build-table-dt\"]",
+        "groups": [
+          {
+            "id": "basic",
+            "label": "{{analytics.reports.cols_basic}}"
+          },
+          {
+            "id": "behavior",
+            "label": "{{analytics.reports.cols_behavior}}"
+          },
+          {
+            "id": "wordpress",
+            "label": "{{analytics.reports.cols_wordpress}}"
+          },
+          {
+            "id": "growth",
+            "label": "{{analytics.reports.cols_growth}}"
+          }
+        ]
+      },
+      "export": {
+        "button": "[data-export=\"pages-build-table-dt\"]",
+        "name": "pages",
+        "perPage": 100,
+        "max": 5000
+      }
+    }
+  ]
+}

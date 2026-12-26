@@ -1,0 +1,25 @@
+.og-analytics-app {
+  & .oga-info-card { max-width: 720px; }
+  & .oga-info table { width: 100%; font-size: calc(var(--og-fs) - var(--og-3)); }
+  & .oga-info th, & .oga-info td { padding: calc(var(--og-space-sm) - var(--og-2)) calc(var(--og-space-ms) - var(--og-2)); }
+  & .oga-info-head th { font-weight: 700; text-align: left; padding-top: var(--og-space-md); position: static; }
+  & .oga-info tr.oga-info-head:first-child th { padding-top: 0; }
+  & .oga-info td:first-child { white-space: normal; width: 50%; border-right: 1px solid var(--og-border); }
+  & .oga-info-v { white-space: nowrap; text-align: right; }
+  & .oga-info-wrap { white-space: normal; display: inline-block; max-width: 300px; }
+  & .oga-info code { font-size: .85em; }
+  & .oga-info-url { word-break: break-all; text-align: left; }
+}
+.og-analytics-app .oga-info-error { color: var(--og-red, #c62828); }
+
+.og-analytics-app {
+  .oga-privacy { margin-bottom: var(--og-space-lg); padding: var(--og-analytics-card-pad, 16px); }
+  .oga-privacy h3 { margin: 0 0 8px; font-size: .8em; text-transform: uppercase; letter-spacing: .04em; color: var(--og-muted); }
+  .oga-privacy-list { margin: 0; padding: 0; list-style: none; font-family: var(--og-font-mono, ui-monospace, monospace); font-size: .9em; line-height: 1.9; }
+  .oga-privacy-list li { display: flex; gap: 10px; }
+  .oga-privacy-list li > span { font-weight: 700; width: 1em; text-align: center; }
+  .oga-privacy-list .is-ok > span { color: var(--og-green, #1a7f37); }
+  .oga-privacy-list .is-off { color: var(--og-muted); }
+  .oga-privacy-list .is-off > span { color: var(--og-warning, #b26b00); }
+  .oga-privacy-note { margin: 8px 0 0; font-size: .85em; color: var(--og-muted); }
+}

@@ -1,0 +1,105 @@
+{
+    "id": "delete",
+    "title": "{{analytics.nav.t_delete}}",
+    "keepAlive": true,
+    "scripts": [
+        "extensions/analytics/assets/js/lib/api.js",
+        "extensions/analytics/assets/js/lib/format.js",
+        "extensions/analytics/assets/js/settings/data.js"
+    ],
+    "onLoad": "ogAnalyticsData.loadIp",
+    "routes": {
+        "erase/:ips": "ogAnalyticsData.routeErase"
+    },
+    "children": [
+        {
+            "type": "form",
+            "id": "oga-erase-ip",
+            "onSubmit": "ogAnalyticsData.erase",
+            "fields": [
+                {
+                    "type": "section",
+                    "id": "oga-erase",
+                    "title": "{{analytics.settings.data.erase_title}}",
+                    "alwaysOpen": true,
+                    "children": [
+                        {
+                            "type": "textarea",
+                            "name": "erase_ips",
+                            "label": "{{analytics.settings.data.erase_label}}",
+                            "rows": 3,
+                            "placeholder": "203.0.113.7\n192.168.1.*",
+                            "hint": "{{analytics.settings.data.erase_hint}}"
+                        },
+                        {
+                            "type": "html",
+                            "html": "<div class='og-alert oga-erase-result' data-oga-erase-result hidden></div>"
+                        },
+                        {
+                            "type": "toolbar",
+                            "left": [
+                                {
+                                    "type": "button",
+                                    "label": "{{analytics.settings.data.erase_my_ip}}",
+                                    "icon": "plus",
+                                    "variant": "outline",
+                                    "size": "sm",
+                                    "onClick": "ogAnalyticsData.addMyIp"
+                                }
+                            ],
+                            "right": [
+                                {
+                                    "type": "button",
+                                    "label": "{{analytics.settings.data.erase_find}}",
+                                    "variant": "primary",
+                                    "submit": true
+                                }
+                            ]
+                        }
+                    ],
+                    "desc": "{{analytics.settings.data.grp_erase_desc}}"
+                }
+            ]
+        },
+        {
+            "type": "form",
+            "id": "oga-reset",
+            "onSubmit": "ogAnalyticsData.reset",
+            "fields": [
+                {
+                    "type": "section",
+                    "id": "oga-danger",
+                    "title": "{{analytics.settings.data.danger}}",
+                    "alwaysOpen": true,
+                    "children": [
+                        {
+                            "type": "text",
+                            "name": "reset_confirm",
+                            "label": "{{analytics.settings.data.reset_title}}",
+                            "placeholder": "reset statistics",
+                            "hint": "{{analytics.settings.data.reset_hint}}",
+                            "required": true,
+                            "equals": "reset statistics",
+                            "live": true,
+                            "errors": {
+                                "required": "{{analytics.settings.data.reset_required}}",
+                                "equals": "{{analytics.settings.data.reset_wrong}}"
+                            }
+                        },
+                        {
+                            "type": "toolbar",
+                            "right": [
+                                {
+                                    "type": "button",
+                                    "label": "{{analytics.settings.data.reset_button}}",
+                                    "variant": "danger",
+                                    "submit": true
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

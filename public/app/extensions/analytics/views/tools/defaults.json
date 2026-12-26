@@ -1,0 +1,52 @@
+{
+  "id": "defaults",
+  "title": "{{analytics.nav.t_defaults}}",
+  "keepAlive": false,
+  "scripts": [
+    "extensions/analytics/assets/js/lib/api.js",
+    "extensions/analytics/assets/js/tools/defaults.js"
+  ],
+  "children": [
+    {
+      "type": "form",
+      "id": "oga-defaults",
+      "onSubmit": "ogAnalyticsDefaults.restore",
+      "fields": [
+        {
+          "type": "section",
+          "id": "oga-defaults-box",
+          "title": "{{analytics.tools.defaults.title}}",
+          "desc": "{{analytics.tools.defaults.intro}}",
+          "alwaysOpen": true,
+          "children": [
+            {
+              "type": "text",
+              "name": "defaults_confirm",
+              "label": "{{analytics.tools.defaults.confirm}}",
+              "placeholder": "restore defaults",
+              "hint": "{{analytics.tools.defaults.hint}}",
+              "required": true,
+              "equals": "restore defaults",
+              "live": true,
+              "errors": {
+                "required": "{{analytics.tools.defaults.required}}",
+                "equals": "{{analytics.tools.defaults.wrong}}"
+              }
+            },
+            {
+              "type": "toolbar",
+              "right": [
+                {
+                  "type": "button",
+                  "label": "{{analytics.tools.defaults.button}}",
+                  "variant": "danger",
+                  "submit": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

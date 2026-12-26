@@ -1,0 +1,153 @@
+{
+  "type": "card",
+  "id": "content-build-table",
+  "static": true,
+  "class": "oga-recent",
+  "children": [
+    {
+      "type": "toolbar",
+      "id": "content-build-table-bar",
+      "left": [
+        {
+          "type": "html",
+          "html": "<h3 class='oga-lt-title'>{{analytics.reports.content.all}}</h3>"
+        }
+      ],
+      "right": [
+        {
+          "type": "button",
+          "icon": "download",
+          "size": "sm",
+          "variant": "ghost",
+          "title": "{{analytics.reports.download}}",
+          "data": {
+            "export": "content-build-table-dt"
+          }
+        },
+        {
+          "type": "button-group",
+          "id": "content-build-group",
+          "value": "category",
+          "size": "sm",
+          "variant": "solid",
+          "onChange": "ogAnalyticsContentBuildTable.group",
+          "options": [
+            {
+              "value": "category",
+              "label": "{{analytics.content.tab_category}}"
+            },
+            {
+              "value": "post_tag",
+              "label": "{{analytics.content.tab_post_tag}}"
+            },
+            {
+              "value": "author",
+              "label": "{{analytics.content.tab_author}}"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "icon": "columns",
+          "size": "sm",
+          "variant": "ghost",
+          "title": "{{analytics.reports.columns}}",
+          "data": {
+            "cols": "content-build-table-dt"
+          }
+        }
+      ]
+    },
+    {
+      "type": "datatable",
+      "id": "content-build-table-dt",
+      "class": "og-table-flat oga-recent-table oga-lt-table",
+      "skeleton": 15,
+      "empty": "{{analytics.reports.content.empty}}",
+      "load": "ogAnalyticsContentBuildTable.load",
+      "columns": [
+        {
+          "key": "label",
+          "label": "{{analytics.reports.content.col}}",
+          "format": "ogAnalyticsContentBuildTable.label",
+          "csv": "ogAnalyticsContentBuildTable.csvLabel",
+          "fixed": true
+        },
+        {
+          "key": "n",
+          "label": "{{analytics.details.m_views}}",
+          "align": "right",
+          "format": "ogAnalyticsContentBuildTable.n",
+          "csv": "ogAnalyticsContentBuildTable.csvN",
+          "sortable": true,
+          "group": "basic"
+        },
+        {
+          "key": "share",
+          "label": "{{analytics.reports.content.share}}",
+          "align": "right",
+          "format": "ogAnalyticsContentBuildTable.share",
+          "csv": "ogAnalyticsContentBuildTable.csvShare",
+          "group": "basic"
+        },
+        {
+          "key": "posts",
+          "label": "{{analytics.details.m_posts}}",
+          "align": "right",
+          "format": "ogAnalyticsContentBuildTable.metric",
+          "csv": "ogAnalyticsContentBuildTable.csvMetric",
+          "sortable": true,
+          "group": "basic"
+        },
+        {
+          "key": "vpp",
+          "label": "{{analytics.details.m_vpp}}",
+          "align": "right",
+          "format": "ogAnalyticsContentBuildTable.metric",
+          "csv": "ogAnalyticsContentBuildTable.csvMetric",
+          "sortable": true,
+          "group": "basic"
+        },
+        {
+          "key": "g_views",
+          "label": "{{analytics.details.m_g_views}}",
+          "align": "right",
+          "format": "ogAnalyticsContentBuildTable.metric",
+          "csv": "ogAnalyticsContentBuildTable.csvMetric",
+          "sortable": true,
+          "group": "growth",
+          "hidden": true
+        }
+      ],
+      "paginate": {
+        "mode": "api",
+        "size": 15
+      },
+      "columnPicker": {
+        "button": "[data-cols=\"content-build-table-dt\"]",
+        "groups": [
+          {
+            "id": "basic",
+            "label": "{{analytics.reports.cols_basic}}"
+          },
+          {
+            "id": "growth",
+            "label": "{{analytics.reports.cols_growth}}"
+          }
+        ]
+      },
+      "export": {
+        "button": "[data-export=\"content-build-table-dt\"]",
+        "name": "content",
+        "perPage": 100,
+        "max": 5000,
+        "pick": [
+          "n",
+          "share",
+          "posts",
+          "vpp"
+        ]
+      }
+    }
+  ]
+}

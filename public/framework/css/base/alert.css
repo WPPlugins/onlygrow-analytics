@@ -1,0 +1,12 @@
+.og-alert {
+  --_c: var(--og-info);
+  padding: var(--og-space-sm) var(--og-space-md);
+  border: 1px solid color-mix(in oklch, var(--_c) 32%, var(--og-base));
+  border-radius: var(--og-radius);
+  background: color-mix(in oklch, var(--_c) 12%, var(--og-base));
+  color: color-mix(in oklch, var(--_c) 64%, var(--og-ink));
+}
+.og-alert-success { --_c: var(--og-success); }
+.og-alert-warning { --_c: var(--og-warning); }
+.og-alert-error   { --_c: var(--og-error); }
+.og-alert-info    { --_c: var(--og-info); }

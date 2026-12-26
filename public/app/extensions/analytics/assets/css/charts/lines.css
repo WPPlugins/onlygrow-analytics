@@ -1,0 +1,18 @@
+.og-analytics-app {
+  .oga-lines { position: relative; }
+  .oga-lines-svg { display: block; width: 100%; overflow: visible; }
+  .oga-lines-grid { stroke: var(--og-analytics-chart-grid, #ececec); stroke-width: 1; }
+  .oga-lines-y, .oga-lines-x { fill: var(--og-analytics-chart-label, #8c8c8c); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .oga-lines-line { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+  .oga-lines-dot { transition: r .1s; }
+  .oga-lines-guide { stroke: var(--og-analytics-chart-axis, #cfcfcf); stroke-width: 1; stroke-dasharray: 3 3; }
+  .oga-lines-tip {
+    position: absolute; pointer-events: none; z-index: 2; min-width: 140px; padding: 6px 9px; border-radius: 4px;
+    background: var(--og-analytics-chart-tip, #1c1c1e); color: #fff; font-size: 12px; line-height: 1.5; white-space: nowrap;
+    &[hidden] { display: none; }
+    & p { margin: 0 0 2px; font-weight: 600; }
+    & span { display: flex; align-items: center; gap: 6px; }
+    & i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+    & b { margin-left: auto; padding-left: 12px; font-weight: 500; }
+  }
+}

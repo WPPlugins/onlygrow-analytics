@@ -1,0 +1,104 @@
+{
+  "type": "card",
+  "id": "entry-build-table",
+  "static": true,
+  "class": "oga-recent",
+  "children": [
+    {
+      "type": "toolbar",
+      "id": "entry-build-table-bar",
+      "left": [
+        {
+          "type": "html",
+          "html": "<h3 class='oga-lt-title'>{{analytics.reports.entry.all}}</h3>"
+        }
+      ],
+      "right": [
+        {
+          "type": "button",
+          "icon": "download",
+          "size": "sm",
+          "variant": "ghost",
+          "title": "{{analytics.reports.download}}",
+          "data": {
+            "export": "entry-build-table-dt"
+          }
+        }
+      ]
+    },
+    {
+      "type": "datatable",
+      "id": "entry-build-table-dt",
+      "class": "og-table-flat oga-recent-table oga-pages-table oga-entry-table",
+      "skeleton": 15,
+      "empty": "{{analytics.reports.pages.empty}}",
+      "load": "ogAnalyticsEntryBuildTable.load",
+      "columns": [
+        {
+          "key": "path",
+          "label": "{{analytics.reports.pages.col_page}}",
+          "format": "ogAnalyticsEntryBuildTable.page",
+          "csv": "ogAnalyticsEntryBuildTable.csvPage"
+        },
+        {
+          "key": "from",
+          "label": "{{analytics.reports.pages.from}}",
+          "format": "ogAnalyticsEntryBuildTable.from",
+          "csv": "ogAnalyticsEntryBuildTable.csvFrom"
+        },
+        {
+          "key": "type",
+          "label": "{{analytics.reports.pages.col_type}}",
+          "format": "ogAnalyticsEntryBuildTable.type",
+          "csv": "ogAnalyticsEntryBuildTable.csvType"
+        },
+        {
+          "key": "n",
+          "label": "{{analytics.reports.entry.entries}}",
+          "align": "right",
+          "format": "ogAnalyticsEntryBuildTable.n",
+          "csv": "ogAnalyticsEntryBuildTable.csvN"
+        },
+        {
+          "key": "share",
+          "label": "{{analytics.reports.entry.share}}",
+          "align": "right",
+          "format": "ogAnalyticsEntryBuildTable.share",
+          "csv": "ogAnalyticsEntryBuildTable.csvShare"
+        },
+        {
+          "key": "page_bounce",
+          "label": "{{analytics.details.m_page_bounce}}",
+          "align": "right",
+          "format": "ogAnalyticsEntryBuildTable.metric",
+          "sortable": true,
+          "csv": "ogAnalyticsEntryBuildTable.csvMetric"
+        },
+        {
+          "key": "entry_ppv",
+          "label": "{{analytics.details.m_entry_ppv}}",
+          "align": "right",
+          "format": "ogAnalyticsEntryBuildTable.metric",
+          "csv": "ogAnalyticsEntryBuildTable.csvMetric"
+        },
+        {
+          "key": "entry_dur",
+          "label": "{{analytics.details.m_entry_dur}}",
+          "align": "right",
+          "format": "ogAnalyticsEntryBuildTable.metric",
+          "csv": "ogAnalyticsEntryBuildTable.csvMetric"
+        }
+      ],
+      "paginate": {
+        "mode": "api",
+        "size": 15
+      },
+      "export": {
+        "button": "[data-export=\"entry-build-table-dt\"]",
+        "name": "entry-pages",
+        "perPage": 100,
+        "max": 5000
+      }
+    }
+  ]
+}

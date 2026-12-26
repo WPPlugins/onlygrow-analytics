@@ -1,0 +1,220 @@
+{
+    "id": "design",
+    "title": "{{analytics.settings.design.title}}",
+    "keepAlive": true,
+    "scripts": [
+        "extensions/analytics/assets/js/lib/api.js",
+        "extensions/analytics/assets/js/settings/design.js"
+    ],
+    "children": [
+        {
+            "type": "form",
+            "id": "oga-design",
+            "hook": "analytics:design_fields",
+            "load": "ogAnalyticsDesign.load",
+            "onSubmit": "ogAnalyticsDesign.save",
+            "fields": [
+                {
+                    "type": "section",
+                    "id": "oga-design-charts",
+                    "order": 20,
+                    "alwaysOpen": true,
+                    "title": "{{analytics.settings.design.grp_charts}}",
+                    "desc": "{{analytics.settings.design.grp_charts_desc}}",
+                    "children": [
+                        {
+                            "type": "select",
+                            "row": true,
+                            "name": "chart_theme",
+                            "label": "{{analytics.settings.design.chart_theme}}",
+                            "options": [
+                                {
+                                    "value": "default",
+                                    "label": "{{analytics.settings.design.theme_default}}"
+                                },
+                                {
+                                    "value": "classic",
+                                    "label": "{{analytics.settings.design.theme_classic}}"
+                                }
+                            ],
+                            "hint": "{{analytics.settings.design.chart_theme_hint}}"
+                        },
+                        {
+                            "type": "radio",
+                            "buttons": true,
+                            "name": "chart_palette",
+                            "label": "{{analytics.settings.design.palette}}",
+                            "options": [
+                                {
+                                    "value": "wordpress",
+                                    "label": "{{analytics.settings.design.palette_wordpress}}"
+                                },
+                                {
+                                    "value": "sunset",
+                                    "label": "{{analytics.settings.design.palette_sunset}}"
+                                },
+                                {
+                                    "value": "ga4",
+                                    "label": "{{analytics.settings.design.palette_ga4}}"
+                                }
+                            ],
+                            "hint": "{{analytics.settings.design.palette_hint}}",
+                            "showIf": {
+                                "field": "chart_theme",
+                                "op": "eq",
+                                "value": "classic"
+                            }
+                        },
+                        {
+                            "type": "select",
+                            "row": true,
+                            "name": "chart_max_bars",
+                            "label": "{{analytics.settings.design.max_bars}}",
+                            "options": [
+                                {
+                                    "value": "30",
+                                    "label": "30"
+                                },
+                                {
+                                    "value": "45",
+                                    "label": "45"
+                                },
+                                {
+                                    "value": "60",
+                                    "label": "60"
+                                },
+                                {
+                                    "value": "75",
+                                    "label": "75"
+                                },
+                                {
+                                    "value": "90",
+                                    "label": "90"
+                                }
+                            ],
+                            "hint": "{{analytics.settings.design.max_bars_hint}}"
+                        },
+                        {
+                            "type": "select",
+                            "row": true,
+                            "name": "week_start",
+                            "label": "{{analytics.settings.design.week_start}}",
+                            "options": [
+                                {
+                                    "value": "wp",
+                                    "label": "{{analytics.settings.design.week_wp}}"
+                                },
+                                {
+                                    "value": "1",
+                                    "label": "{{analytics.settings.design.week_mon}}"
+                                },
+                                {
+                                    "value": "0",
+                                    "label": "{{analytics.settings.design.week_sun}}"
+                                },
+                                {
+                                    "value": "6",
+                                    "label": "{{analytics.settings.design.week_sat}}"
+                                }
+                            ],
+                            "hint": "{{analytics.settings.design.week_hint}}"
+                        }
+                    ]
+                },
+                {
+                    "type": "section",
+                    "id": "oga-design-counter",
+                    "order": 50,
+                    "alwaysOpen": true,
+                    "title": "{{analytics.settings.design.grp_counter}}",
+                    "desc": "{{analytics.settings.design.grp_counter_desc}}",
+                    "children": [
+                        {
+                            "type": "select",
+                            "row": true,
+                            "name": "counter_position",
+                            "label": "{{analytics.settings.design.counter}}",
+                            "options": [
+                                {
+                                    "value": "none",
+                                    "label": "{{analytics.settings.design.counter_none}}"
+                                },
+                                {
+                                    "value": "before",
+                                    "label": "{{analytics.settings.design.counter_before}}"
+                                },
+                                {
+                                    "value": "after",
+                                    "label": "{{analytics.settings.design.counter_after}}"
+                                }
+                            ],
+                            "hint": "{{analytics.settings.design.counter_hint}}"
+                        },
+                        {
+                            "type": "select",
+                            "row": true,
+                            "name": "counter_label",
+                            "label": "{{analytics.settings.design.counter_label}}",
+                            "options": [
+                                {
+                                    "value": "icon",
+                                    "label": "{{analytics.settings.design.counter_icon}}"
+                                },
+                                {
+                                    "value": "text",
+                                    "label": "{{analytics.settings.design.counter_text}}"
+                                }
+                            ],
+                            "showIf": {
+                                "field": "counter_position",
+                                "op": "ne",
+                                "value": "none"
+                            }
+                        },
+                        {
+                            "type": "text",
+                            "row": true,
+                            "name": "counter_text",
+                            "maxLength": 30,
+                            "label": "{{analytics.settings.design.counter_word}}",
+                            "placeholder": "{{analytics.settings.design.counter_word_ph}}",
+                            "hint": "{{analytics.settings.design.counter_word_hint}}",
+                            "showIf": {
+                                "field": "counter_label",
+                                "op": "eq",
+                                "value": "text"
+                            }
+                        },
+                        {
+                            "type": "number",
+                            "row": true,
+                            "name": "counter_min",
+                            "min": 0,
+                            "max": 10000000,
+                            "label": "{{analytics.settings.design.counter_min}}",
+                            "placeholder": "0",
+                            "hint": "{{analytics.settings.design.counter_min_hint}}",
+                            "showIf": {
+                                "field": "counter_position",
+                                "op": "ne",
+                                "value": "none"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "type": "toolbar",
+                    "right": [
+                        {
+                            "type": "button",
+                            "label": "{{analytics.settings.design.save}}",
+                            "variant": "primary",
+                            "submit": true
+                        }
+                    ],
+                    "order": 100
+                }
+            ]
+        }
+    ]
+}

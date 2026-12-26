@@ -1,0 +1,91 @@
+{
+    "id": "data",
+    "title": "{{analytics.settings.data.title}}",
+    "keepAlive": true,
+    "scripts": [
+        "extensions/analytics/assets/js/lib/api.js",
+        "extensions/analytics/assets/js/lib/format.js",
+        "extensions/analytics/assets/js/settings/data.js"
+    ],
+    "children": [
+        {
+            "type": "form",
+            "id": "oga-data",
+            "load": "ogAnalyticsData.load",
+            "onSubmit": "ogAnalyticsData.save",
+            "fields": [
+                {
+                    "type": "section",
+                    "id": "oga-data-privacy",
+                    "alwaysOpen": true,
+                    "title": "{{analytics.settings.data.anonymize_title}}",
+                    "desc": "{{analytics.settings.data.grp_privacy_desc}}",
+                    "children": [
+                        {
+                            "type": "checkbox",
+                            "name": "anonymize_ip",
+                            "switch": true,
+                            "desc": "{{analytics.settings.data.anonymize}}",
+                            "hint": "{{analytics.settings.data.anonymize_hint}}",
+                            "inline": true
+                        }
+                    ]
+                },
+                {
+                    "type": "section",
+                    "id": "oga-data-uninstall",
+                    "alwaysOpen": true,
+                    "title": "{{analytics.settings.data.uninstall_title}}",
+                    "desc": "{{analytics.settings.data.grp_uninstall_desc}}",
+                    "children": [
+                        {
+                            "type": "checkbox",
+                            "name": "delete_on_uninstall",
+                            "switch": true,
+                            "desc": "{{analytics.settings.data.uninstall}}",
+                            "hint": "{{analytics.settings.data.uninstall_hint}}",
+                            "inline": true
+                        },
+                        {
+                            "type": "text",
+                            "name": "uninstall_confirm",
+                            "label": "{{analytics.settings.data.confirm}}",
+                            "placeholder": "delete all data",
+                            "hint": "{{analytics.settings.data.confirm_hint}}",
+                            "required": true,
+                            "equals": "delete all data",
+                            "live": true,
+                            "errors": {
+                                "required": "{{analytics.settings.data.confirm_required}}",
+                                "equals": "{{analytics.settings.data.confirm_wrong}}"
+                            },
+                            "showIf": {
+                                "field": "delete_on_uninstall",
+                                "op": "truthy"
+                            }
+                        },
+                        {
+                            "type": "html",
+                            "showIf": {
+                                "field": "delete_on_uninstall",
+                                "op": "truthy"
+                            },
+                            "html": "<div class='og-alert og-alert-success oga-uninstall-ready' data-oga-uninstall-ready hidden><strong>{{analytics.settings.data.ready_title}}</strong> {{analytics.settings.data.ready}}</div>"
+                        }
+                    ]
+                },
+                {
+                    "type": "toolbar",
+                    "right": [
+                        {
+                            "type": "button",
+                            "label": "{{analytics.settings.data.save}}",
+                            "variant": "primary",
+                            "submit": true
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,15 @@
+.og-analytics-app {
+  .oga-report-filters { margin-left: var(--og-space-lg); padding: 2px 0 10px; }
+  .oga-filters-btn { gap: 4px; }
+  .oga-filters-btn.is-active { color: var(--og-primary); }
+  .oga-filters-btn .oga-filter-count { font-size: .8em; font-weight: 600; font-variant-numeric: tabular-nums; }
+}
+
+#og-analytics-app .og-filter {
+  --og-filter-fs:        11.5px;
+  --og-filter-radius:    0;
+  --og-filter-chip-bs:   dashed;
+  --og-filter-chip-bd:   color-mix(in oklch, var(--og-faint) 55%, var(--og-border));
+  --og-filter-op-is:     color-mix(in oklch, var(--og-success) 45%, var(--og-faint));
+  --og-filter-op-not:    color-mix(in oklch, var(--og-error) 45%, var(--og-faint));
+}

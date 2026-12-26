@@ -1,0 +1,69 @@
+.og-has-wizard { position: relative; }
+.og-wizard {
+  position: absolute; inset: 0; z-index: 61; overflow: auto; background: var(--og-base, #fff);
+  display: flex; align-items: flex-start; justify-content: center; padding: clamp(20px, 5vh, 48px) 16px;
+  animation: og-wizard-in .3s ease; transition: opacity .3s ease;
+  --og-wizard-w: min(100%, 660px, calc(34vh * 16 / 9));
+  &.is-done { opacity: 0; }
+  & .og-wizard-box { width: 100%; max-width: 860px; font-size: 1.1em; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  & .og-wizard-top { width: var(--og-wizard-w); display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px; font-size: .82em; color: var(--og-faint); }
+  & .og-wizard-brand { color: var(--og-muted); }
+  & .og-wizard-skip, & .og-wizard-later { all: unset; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  & .og-wizard-skip { color: var(--og-faint); }
+  & .og-wizard-later { font-size: .85em; color: var(--og-muted); }
+  & .og-wizard-later.is-plain { text-decoration: none; color: var(--og-faint); opacity: .8; }
+  & .og-wizard-skip:hover, & .og-wizard-later:hover { color: var(--og-fg); }
+  & .og-wizard-skip:focus-visible, & .og-wizard-later:focus-visible { box-shadow: var(--og-ring, 0 0 0 2px #2f8af9); }
+  & .og-consent-focus, & .og-consent-focus:hover { box-shadow: 0 0 0 1px #fff, 0 0 0 3px var(--wp-admin-theme-color, var(--og-primary, #2271b1)); outline: none; }
+  & .og-wizard-media { width: var(--og-wizard-w); aspect-ratio: 16 / 9; object-fit: contain; display: block; }
+  & .og-wizard-media.is-empty { border: 2px dashed var(--og-border); background: var(--og-surface); box-sizing: border-box;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px;
+    color: var(--og-faint); }
+  & .og-wizard-media.is-empty svg { width: 38px; height: 38px; color: var(--og-muted); }
+  & .og-wizard-media.is-empty small { max-width: 420px; line-height: 1.5; font-size: .85em; }
+  & .og-wizard-step { margin: 16px 0 6px; font-size: .75em; letter-spacing: .08em; text-transform: uppercase; color: var(--og-faint); }
+  & h2 { margin: 0 0 10px; font-size: 1.3em; line-height: 1.3; color: var(--og-fg); }
+  & .og-wizard-lead { margin: 0; max-width: 700px; color: var(--og-fg); line-height: 1.6; font-size: .92em; }
+  & .og-wizard-for { margin: 8px 0 0; max-width: 700px; color: var(--og-muted); line-height: 1.55; font-size: .88em; }
+  & .og-wizard-quote { margin: 16px 0 0; max-width: 660px; padding: 10px 16px; border-left: 3px solid var(--og-primary);
+    background: var(--og-surface); text-align: left; font-style: italic; font-weight: 400; font-size: .98em; line-height: 1.5; color: var(--og-muted); }
+  & .og-wizard-table { margin: 16px 0 0; max-width: 740px; width: 100%; overflow-x: auto; }
+  & .og-wizard-table table { width: 100%; border-collapse: collapse; font-size: .9em; }
+  & .og-wizard-table th, & .og-wizard-table td { padding: 7px 10px; border-bottom: 1px solid var(--og-border, #dcdcde); text-align: center; }
+  & .og-wizard-table thead th { font-weight: 600; color: var(--og-muted); white-space: nowrap; }
+  & .og-wizard-table tbody th { text-align: left; font-weight: 400; color: var(--og-fg); }
+  & .og-wizard-table .is-ours { background: color-mix(in srgb, var(--og-primary, #2271b1) 7%, transparent); color: var(--og-fg); }
+  & .og-wizard-table thead th.is-ours { color: var(--og-primary, #2271b1); }
+  & .og-wizard-table td.is-yes svg { width: 16px; height: 16px; color: #1f8f4e; vertical-align: middle; }
+  & .og-wizard-table td.is-partial { color: #b7791f; font-weight: 600; }
+  & .og-wizard-table td.is-no { color: var(--og-faint, #a7aaad); }
+  & .og-wizard-table-note { margin: 8px 0 0; font-size: .78em; color: var(--og-muted); text-align: left; }
+  & .og-wizard-more { margin: 10px 0 0; max-width: 700px; font-size: .84em; color: var(--og-muted); }
+  & .og-wizard-more > summary { width: max-content; margin: 0 auto; cursor: pointer; color: var(--og-primary); }
+  & .og-wizard-more > summary:hover { text-decoration: underline; }
+  & .og-wizard-more p { margin: 10px 0 0; text-align: left; line-height: 1.55; }
+  & .og-wizard-more ul { margin: 6px 0 0; padding-left: 18px; text-align: left; line-height: 1.55; }
+  & .og-wizard-more li { margin: 0 0 4px; }
+  & .og-wizard-benefits { margin: 14px 0 0; max-width: 700px; width: 100%; box-sizing: border-box; padding: 12px 16px; text-align: left;
+    background: #fff8e6; border: 1px solid #f3dfa6; border-radius: 6px; font-size: .86em; color: #4a3b12; }
+  & .og-wizard-benefits strong { display: block; margin: 0 0 6px; }
+  & .og-wizard-benefits ul { list-style: none; margin: 0; padding: 0; }
+  & .og-wizard-benefits li { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 4px; line-height: 1.45; }
+  & .og-wizard-benefits svg { width: 15px; height: 15px; flex: none; margin-top: 2px; color: #b7791f; }
+  & .og-wizard-points { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; }
+  & .og-wizard-points li { display: inline-flex; align-items: center; gap: 6px; margin: 0; color: var(--og-fg); font-size: .84em; }
+  & .og-wizard-points svg { width: 15px; height: 15px; color: var(--og-primary); flex: none; }
+  & .og-wizard-actions { margin-top: 22px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  & .og-wizard-actions .button-hero, & .og-wizard-actions .og-btn-lg { min-width: 260px; justify-content: center; }
+  & .og-wizard-actions .button-hero { font-family: var(--og-font-wp, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif); }
+  & .og-wizard-dots { margin-top: 20px; display: flex; gap: 8px; }
+  & .og-wizard-dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--og-border); transition: width .2s; }
+  & .og-wizard-dots span.on { background: var(--og-primary); width: 22px; border-radius: 4px; }
+}
+@keyframes og-wizard-in { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 560px) {
+  .og-wizard h2 { font-size: 1.15em; }
+  .og-wizard .og-wizard-actions { width: 100%; }
+  .og-wizard .og-wizard-actions .button-hero, .og-wizard .og-wizard-actions .og-btn-lg { min-width: 0; width: 100%; }
+}

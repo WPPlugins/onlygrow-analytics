@@ -1,0 +1,11 @@
+.og-analytics-app {
+  .oga-online { margin-top: 0; margin-bottom: var(--og-space-lg); }
+  .oga-online-count { font-size: .8em; color: var(--og-muted); font-variant-numeric: tabular-nums; }
+  .oga-online-count:not(:empty)::before {
+    content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; vertical-align: middle;
+    border-radius: 50%; background: var(--og-green, #30bd1b);
+  }
+  .oga-online-time { font-variant-numeric: tabular-nums; }
+  .oga-online-page { color: inherit; text-decoration: none; }
+  .oga-online-page:hover { color: var(--og-primary); text-decoration: underline; }
+}

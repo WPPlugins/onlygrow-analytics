@@ -1,0 +1,52 @@
+
+.og-btn-group {
+  display: inline-flex;
+  border: 1px solid var(--og-btn-bd);
+  border-radius: var(--og-btn-radius);
+  background: var(--og-btn-bg);
+  padding: var(--og-group-pad, 0);
+  overflow: hidden;
+}
+.og-btn-group-block { display: flex; width: 100%; }
+.og-btn-group-block .og-btn-group-i { flex: 1; justify-content: center; }
+
+.og-btn-group-i {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--og-space-xs);
+  appearance: none; border: 0; border-right: var(--og-group-sep, 1px solid var(--og-btn-bd));
+  border-radius: var(--og-group-i-radius, 0);
+  padding: var(--og-btn-py) var(--og-btn-px);
+  background: transparent; color: var(--og-btn-fg);
+  font: inherit; line-height: 1.2; cursor: pointer; white-space: nowrap;
+  transition: background .12s ease, color .12s ease, transform .12s ease;
+}
+.og-btn-group-i:last-child { border-right: 0; }
+.og-btn-group-i:active:not(:disabled) { transform: var(--og-group-press, none); }
+.og-btn-group-i:hover:not(:disabled):not(.is-on):not(:has(> .og-btn-group-radio:checked)) { background: var(--og-btn-bg-hover, var(--og-btn-bg)); }
+.og-btn-group-i:disabled { opacity: .45; cursor: not-allowed; }
+.og-btn-group-i:focus-visible { outline: 2px solid var(--og-primary); outline-offset: -2px; }
+
+.og-btn-group-i .og-btn-ico { display: inline-flex; }
+.og-btn-group-i .og-btn-ico svg { width: 1.15em; height: 1.15em; display: block; }
+
+.og-btn-group-soft .og-btn-group-i.is-on,
+.og-btn-group-soft .og-btn-group-i:has(> .og-btn-group-radio:checked) {
+  background: var(--og-group-on-bg, color-mix(in oklch, var(--og-primary) 10%, var(--og-btn-bg)));
+  color: var(--og-group-on-fg, var(--og-primary));
+  font-weight: var(--og-group-on-fw, 600);
+}
+.og-btn-group-solid .og-btn-group-i.is-on,
+.og-btn-group-solid .og-btn-group-i:has(> .og-btn-group-radio:checked) {
+  background: var(--og-group-on-bg, var(--og-primary));
+  color: var(--og-group-on-fg, var(--og-on-primary));
+  font-weight: var(--og-group-on-fw, 600);
+}
+
+.og-btn-group-radio {
+  position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none;
+}
+.og-btn-group-i:has(> .og-btn-group-radio:focus-visible) { outline: 2px solid var(--og-primary); outline-offset: -2px; }
+.og-btn-group:has(> .og-btn-group-i > .og-btn-group-radio) { position: relative; }
+
+.og-btn-group-sm .og-btn-group-i { --og-btn-py: 6px;  --og-btn-px: 11px; font-size: .85em; }
+.og-btn-group-lg .og-btn-group-i { --og-btn-py: 12px; --og-btn-px: 22px; font-size: 1.05em; }
+.og-btn-group-xl .og-btn-group-i { --og-btn-py: 15px; --og-btn-px: 28px; font-size: 1.15em; }

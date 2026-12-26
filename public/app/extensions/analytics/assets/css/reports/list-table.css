@@ -1,0 +1,32 @@
+.og-analytics-app {
+  .oga-lt-title { margin: 0; font-size: .8em; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; color: var(--og-muted); }
+  .oga-recent .og-toolbar:has(.oga-lt-title) { margin-bottom: 6px; }
+  .oga-recent .og-toolbar .og-btn-icon { --og-btn-py: calc(var(--og-5) * 2); }
+  .oga-recent .og-toolbar-right { gap: var(--og-3); }
+
+  .oga-lt-table {
+    & .og-col-label { width: 100%; max-width: 0; min-width: 14em; }
+    & td:not(.og-col-label) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    & .oga-lt-cell { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    & .oga-lt-cell .oga-list-ico { flex: 0 0 auto; width: 14px; height: 14px; }
+    & .oga-lt-cell .oga-flag { width: 16px; height: 12px; }
+    & .oga-lt-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+    & .oga-lt-name, & .oga-lt-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    & .oga-lt-sub { font-size: .85em; color: var(--og-muted); }
+    & .oga-lt-noicon { flex: 0 0 14px; height: 14px; }
+    & .oga-lt-noicon.is-flag { flex-basis: 16px; height: 12px; border-radius: 2px; background: color-mix(in oklch, var(--og-ink) 10%, transparent); }
+    & .oga-detail-none { color: var(--og-faint); }
+  }
+  .oga-lt-clickable tbody tr { cursor: pointer; }
+  .oga-lt-clickable tbody tr:hover { background: color-mix(in oklch, var(--og-primary) 7%, transparent); }
+  .oga-lt-go { display: inline-flex; align-items: center; justify-content: center; margin-left: 6px; padding: 2px; border: 0; border-radius: 4px;
+    background: transparent; color: var(--og-muted); cursor: pointer; opacity: 0; vertical-align: middle; transition: opacity .12s; }
+  .oga-lt-with-go { display: inline-flex; align-items: center; max-width: 100%; }
+  .oga-lt-go svg { width: 14px; height: 14px; }
+  .oga-lt-go:hover, .oga-lt-go:focus-visible { color: var(--og-primary); background: color-mix(in oklch, var(--og-primary) 12%, transparent); outline: none; }
+  tbody tr:hover .oga-lt-go, .oga-lt-go:focus-visible { opacity: 1; }
+  .oga-growth { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .oga-growth.is-up { color: var(--og-green, #1e8e3e); }
+  .oga-growth.is-down { color: var(--og-red, #d63638); }
+  .oga-growth.is-new { color: var(--og-muted); font-size: .9em; }
+}

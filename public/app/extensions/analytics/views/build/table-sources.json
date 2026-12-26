@@ -1,0 +1,209 @@
+{
+  "type": "card",
+  "id": "sources-build-table",
+  "static": true,
+  "class": "oga-recent",
+  "children": [
+    {
+      "type": "toolbar",
+      "id": "sources-build-table-bar",
+      "left": [
+        {
+          "type": "html",
+          "html": "<h3 class='oga-lt-title'>{{analytics.reports.sources.all}}</h3>"
+        }
+      ],
+      "right": [
+        {
+          "type": "button",
+          "icon": "download",
+          "size": "sm",
+          "variant": "ghost",
+          "title": "{{analytics.reports.download}}",
+          "data": {
+            "export": "sources-build-table-dt"
+          }
+        },
+        {
+          "type": "button-group",
+          "id": "sources-build-group",
+          "value": "sources",
+          "size": "sm",
+          "variant": "solid",
+          "onChange": "ogAnalyticsSourcesBuildTable.group",
+          "options": [
+            {
+              "value": "sources",
+              "label": "{{analytics.sources.tab_sources}}"
+            },
+            {
+              "value": "channels",
+              "label": "{{analytics.sources.tab_channels}}"
+            }
+          ]
+        },
+        {
+          "type": "button",
+          "icon": "columns",
+          "size": "sm",
+          "variant": "ghost",
+          "title": "{{analytics.reports.columns}}",
+          "data": {
+            "cols": "sources-build-table-dt"
+          }
+        }
+      ]
+    },
+    {
+      "type": "datatable",
+      "id": "sources-build-table-dt",
+      "class": "og-table-flat oga-recent-table oga-lt-table",
+      "skeleton": 15,
+      "empty": "{{analytics.reports.sources.empty}}",
+      "load": "ogAnalyticsSourcesBuildTable.load",
+      "columns": [
+        {
+          "key": "label",
+          "label": "{{analytics.reports.sources.col}}",
+          "format": "ogAnalyticsSourcesBuildTable.label",
+          "fixed": true,
+          "csv": "ogAnalyticsSourcesBuildTable.csvLabel"
+        },
+        {
+          "key": "channel",
+          "label": "{{analytics.reports.sources.col_channel}}",
+          "format": "ogAnalyticsSourcesBuildTable.channel",
+          "group": "basic",
+          "csv": "ogAnalyticsSourcesBuildTable.csvChannel"
+        },
+        {
+          "key": "n",
+          "label": "{{analytics.details.m_visits}}",
+          "align": "right",
+          "format": "ogAnalyticsSourcesBuildTable.n",
+          "sortable": true,
+          "group": "basic",
+          "csv": "ogAnalyticsSourcesBuildTable.csvN"
+        },
+        {
+          "key": "visitors",
+          "label": "{{analytics.details.m_visitors}}",
+          "align": "right",
+          "format": "ogAnalyticsSourcesBuildTable.metric",
+          "sortable": true,
+          "group": "basic",
+          "csv": "ogAnalyticsSourcesBuildTable.csvMetric"
+        },
+        {
+          "key": "share",
+          "label": "{{analytics.reports.share}}",
+          "align": "right",
+          "format": "ogAnalyticsSourcesBuildTable.share",
+          "group": "basic",
+          "csv": "ogAnalyticsSourcesBuildTable.csvShare"
+        },
+        {
+          "key": "views",
+          "label": "{{analytics.details.m_views}}",
+          "align": "right",
+          "format": "ogAnalyticsSourcesBuildTable.metric",
+          "sortable": true,
+          "group": "basic",
+          "csv": "ogAnalyticsSourcesBuildTable.csvMetric"
+        },
+        {
+          "key": "ppv",
+          "label": "{{analytics.details.m_ppv}}",
+          "align": "right",
+          "format": "ogAnalyticsSourcesBuildTable.metric",
+          "sortable": true,
+          "group": "behavior",
+          "csv": "ogAnalyticsSourcesBuildTable.csvMetric"
+        },
+        {
+          "key": "avg_visit",
+          "label": "{{analytics.details.m_avg_visit}}",
+          "align": "right",
+          "format": "ogAnalyticsSourcesBuildTable.metric",
+          "sortable": true,
+          "group": "behavior",
+          "csv": "ogAnalyticsSourcesBuildTable.csvMetric"
+        },
+        {
+          "key": "bounce",
+          "label": "{{analytics.details.m_bounce}}",
+          "align": "right",
+          "format": "ogAnalyticsSourcesBuildTable.metric",
+          "sortable": true,
+          "group": "behavior",
+          "csv": "ogAnalyticsSourcesBuildTable.csvMetric"
+        },
+        {
+          "key": "bounces",
+          "label": "{{analytics.details.m_bounces}}",
+          "align": "right",
+          "format": "ogAnalyticsSourcesBuildTable.metric",
+          "group": "behavior",
+          "hidden": true,
+          "csv": "ogAnalyticsSourcesBuildTable.csvMetric"
+        },
+        {
+          "key": "time_total",
+          "label": "{{analytics.details.m_time_total}}",
+          "align": "right",
+          "format": "ogAnalyticsSourcesBuildTable.metric",
+          "group": "behavior",
+          "hidden": true,
+          "csv": "ogAnalyticsSourcesBuildTable.csvMetric"
+        },
+        {
+          "key": "g_visits",
+          "label": "{{analytics.details.m_g_visits}}",
+          "align": "right",
+          "format": "ogAnalyticsSourcesBuildTable.metric",
+          "csv": "ogAnalyticsSourcesBuildTable.csvMetric",
+          "sortable": true,
+          "group": "growth",
+          "hidden": true
+        },
+        {
+          "key": "g_views",
+          "label": "{{analytics.details.m_g_views}}",
+          "align": "right",
+          "format": "ogAnalyticsSourcesBuildTable.metric",
+          "csv": "ogAnalyticsSourcesBuildTable.csvMetric",
+          "sortable": true,
+          "group": "growth",
+          "hidden": true
+        }
+      ],
+      "paginate": {
+        "mode": "api",
+        "size": 15
+      },
+      "columnPicker": {
+        "button": "[data-cols=\"sources-build-table-dt\"]",
+        "groups": [
+          {
+            "id": "basic",
+            "label": "{{analytics.reports.cols_basic}}"
+          },
+          {
+            "id": "behavior",
+            "label": "{{analytics.reports.cols_behavior}}"
+          },
+          {
+            "id": "growth",
+            "label": "{{analytics.reports.cols_growth}}"
+          }
+        ]
+      },
+      "export": {
+        "button": "[data-export=\"sources-build-table-dt\"]",
+        "name": "sources",
+        "perPage": 100,
+        "max": 5000
+      }
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+.og-modal-layer {
+  position: fixed; inset: 0; display: flex;
+  align-items: center; justify-content: center; padding: var(--og-space-md);
+  z-index: calc(var(--og-z-modal) + var(--og-modal-level, 0) * var(--og-z-step));
+}
+.og-modal-backdrop {
+  position: absolute; inset: 0;
+  background: color-mix(in oklch, var(--og-black) 72%, transparent);
+  opacity: 0; transition: opacity .18s ease;
+}
+.og-modal-layer.is-open .og-modal-backdrop { opacity: 1; }
+
+.og-modal {
+  position: relative; display: flex; flex-direction: column; overflow: hidden;
+  width: var(--og-modal-w, 480px); height: var(--og-modal-h, auto);
+  max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px);
+  background: color-mix(in oklch, var(--og-ink) 1%, var(--og-base)); color: var(--og-fg);
+  border: 1px solid var(--og-border); border-radius: var(--og-radius);
+  box-shadow: 0 12px 48px color-mix(in oklch, var(--og-black) 45%, transparent);
+  opacity: 0; transform: translateY(10px) scale(.98);
+  transition: opacity .18s ease, transform .18s ease;
+}
+.og-modal-layer.is-shown .og-modal { opacity: 1; transform: none; }
+
+.og-modal-header { padding: var(--og-space-sm) var(--og-space-md); padding-right: 44px; background: var(--og-modal-header-bg); color: var(--og-modal-header-fg); border-bottom: 1px solid var(--og-border); }
+.og-modal-title  { font-weight: 600; }
+.og-modal-body   { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: var(--og-space-md); }
+.og-modal-footer { padding: var(--og-space-sm) var(--og-space-md); background: var(--og-modal-footer-bg); color: var(--og-modal-footer-fg); border-top: 1px solid var(--og-border); }
+.og-modal-header .og-toolbar,
+.og-modal-footer .og-toolbar { margin-top: 0; }
+.og-modal-x {
+  position: absolute; top: var(--og-modal-x-top); right: 8px; z-index: 2;
+  width: 32px; height: 32px; border: 0; border-radius: var(--og-radius);
+  background: transparent; color: var(--og-muted);
+  font-size: 22px; line-height: 1; cursor: pointer;
+}
+.og-modal-x:hover { background: color-mix(in oklch, var(--og-ink) 8%, transparent); color: var(--og-fg); }
+.og-modal-x-left { left: 8px; right: auto; }
+.og-x-left .og-modal-header { padding-left: 44px; padding-right: var(--og-space-md); }
+
+.og-modal-veil {
+  position: absolute; inset: 0; z-index: 1;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--og-modal-veil-bg);
+  animation: og-veil-in .12s ease;
+}
+@keyframes og-veil-in { from { opacity: 0; } to { opacity: 1; } }
+.og-modal-layer.is-loading .og-modal-body { min-height: var(--og-modal-busy-min-h); }
+
+.og-modal-layer.is-busy .og-modal-veil     { z-index: 3; cursor: progress; }
+.og-modal-layer.is-busy .og-modal-backdrop { cursor: progress; }
+.og-modal-layer.is-busy .og-modal-x        { opacity: .45; }
+
+.og-modal-spinner {
+  width: var(--og-space-lg); height: var(--og-space-lg); border-radius: 50%;
+  border: var(--og-2) solid color-mix(in oklch, var(--og-modal-veil-fg) 25%, transparent);
+  border-top-color: var(--og-modal-veil-fg);
+  animation: og-spin .6s linear infinite;
+}
+@keyframes og-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .og-modal-veil, .og-modal-spinner { animation: none; }
+}
+
+.og-modal-backdrop-spinner {
+  position: absolute; top: 50%; left: 50%;
+  margin: calc(var(--og-space-lg) / -2) 0 0 calc(var(--og-space-lg) / -2);
+  border-color: color-mix(in oklch, var(--og-white) 30%, transparent);
+  border-top-color: var(--og-white);
+}
+
+.og-modal-sm   { --og-modal-w: 360px; }
+.og-modal-md   { --og-modal-w: 480px; }
+.og-modal-lg   { --og-modal-w: 720px; }
+.og-modal-xl   { --og-modal-w: 960px; }
+.og-modal-full { --og-modal-w: calc(100vw - 32px); --og-modal-h: calc(100dvh - 32px); }
+
+.og-pos-top    { align-items: flex-start; }
+.og-pos-bottom { align-items: flex-end; }
+.og-pos-top    .og-modal { transform: translateY(-10px) scale(.98); }
+.og-pos-bottom .og-modal { transform: translateY(10px)  scale(.98); }
+
+.og-pos-left, .og-pos-right { padding: 0; }
+.og-pos-left  { justify-content: flex-start; align-items: stretch; }
+.og-pos-right { justify-content: flex-end;   align-items: stretch; }
+.og-pos-left  .og-modal, .og-pos-right .og-modal {
+  width: var(--og-modal-w, 380px); height: 100dvh; max-height: 100dvh; border-radius: 0;
+}
+.og-pos-left  .og-modal { transform: translateX(-16px); }
+.og-pos-right .og-modal { transform: translateX(16px); }

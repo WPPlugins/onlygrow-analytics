@@ -1,0 +1,58 @@
+:is(.og-analytics-app, .og-modal-layer[data-og-slug="onlygrow-analytics"]) {
+  .oga-map {
+    position: relative;
+    transition: opacity .2s;
+    &.is-loading { opacity: .45; }
+  }
+  .og-widget--geo .oga-map {
+    margin: 0 calc(-1 * var(--og-analytics-card-pad-x)) calc(-1 * var(--og-analytics-card-pad-y));
+  }
+  .oga-map-modal {
+    --og-widget-bg: color-mix(in oklch, var(--og-ink) 1%, var(--og-base));
+    --og-analytics-map-lo: color-mix(in oklch, var(--og-ink) 15%, var(--og-base));
+  }
+  .oga-map-svg { display: block; width: 100%; height: auto; }
+  .oga-map-delta {
+    position: absolute; z-index: 3; pointer-events: none; transform: translate(-50%, -50%); opacity: 0;
+    padding: 0 4px; font-size: 11px; font-weight: 600; line-height: 1.5; border-radius: 2px; white-space: nowrap;
+    color: #fff; background: var(--og-green, #30bd1b);
+    &.is-down { background: var(--og-red, #e5484d); }
+    &.is-on { animation: oga-delta-pop 2.8s ease forwards; }
+  }
+  .oga-map-dot {
+    stroke: var(--og-widget-bg); stroke-width: .6; opacity: .92; cursor: default;
+    transition: opacity .2s ease;
+    &:hover { opacity: 1; stroke: var(--og-fg); }
+  }
+  .oga-map-legend {
+    display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap;
+    margin-top: var(--og-space-sm); font-size: 11px; color: var(--og-muted);
+    & .oga-map-key { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: -8px; background: #e5484d; }
+  }
+  .oga-live-dot {
+    display: inline-block; width: 8px; height: 8px; margin-right: 8px; vertical-align: middle; border-radius: 50%;
+    background: var(--og-green, #30bd1b); animation: oga-online-dot 2.4s ease-in-out infinite;
+  }
+  .oga-map-svg path {
+    fill: var(--og-analytics-map-lo);
+    stroke: var(--og-widget-bg); stroke-width: .5;
+    transition: fill .4s ease;
+  }
+  .oga-map-svg path[data-n]:not([data-n="0"]) { cursor: default; }
+  .oga-map-svg path:hover { stroke: var(--og-fg); stroke-width: .8; }
+  .oga-map-tip {
+    position: absolute; z-index: 2; pointer-events: none;
+    display: flex; flex-direction: column; gap: 2px;
+    padding: 6px 9px; white-space: nowrap;
+    font-size: .8em; line-height: 1.3;
+    color: var(--og-on-primary); background: var(--og-primary);
+    border-radius: var(--og-analytics-radius);
+    box-shadow: var(--og-shadow-md, 0 4px 12px rgba(0, 0, 0, .18));
+    & b { font-weight: 600; }
+    .oga-map-tip-name { display: flex; align-items: center; gap: 6px; }
+    & span { opacity: .8; }
+    &[hidden] { display: none; }
+  }
+  .oga-flag { width: 16px; height: 12px; border-radius: 2px; object-fit: cover; box-shadow: 0 0 0 1px color-mix(in oklch, var(--og-ink) 12%, transparent); }
+}
+

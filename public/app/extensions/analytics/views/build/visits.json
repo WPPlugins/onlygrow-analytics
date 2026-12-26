@@ -1,0 +1,218 @@
+{
+  "type": "card",
+  "id": "visitors-build",
+  "static": true,
+  "class": "oga-recent",
+  "children": [
+    {
+      "type": "toolbar",
+      "id": "visitors-recent-bar",
+      "left": [
+        {
+          "type": "html",
+          "html": "<h3 class='oga-lt-title'>{{analytics.reports.visitors.recent}}</h3>"
+        }
+      ],
+      "right": [
+        {
+          "type": "button",
+          "icon": "download",
+          "size": "sm",
+          "variant": "ghost",
+          "title": "{{analytics.reports.download}}",
+          "data": {
+            "export": "visitors-build-table"
+          }
+        },
+        {
+          "type": "button",
+          "icon": "columns",
+          "size": "sm",
+          "variant": "ghost",
+          "title": "{{analytics.reports.columns}}",
+          "data": {
+            "cols": "visitors-build-table"
+          }
+        }
+      ]
+    },
+    {
+      "type": "datatable",
+      "id": "visitors-build-table",
+      "class": "og-table-flat oga-recent-table",
+      "skeleton": 15,
+      "empty": "{{analytics.reports.visitors.empty}}",
+      "load": "ogAnalyticsVisitorsBuildTable.load",
+      "columns": [
+        {
+          "key": "at",
+          "label": "{{analytics.reports.visitors.col_time}}",
+          "format": "ogAnalyticsVisitorsBuildTable.time",
+          "fixed": true,
+          "csv": "ogAnalyticsVisitorsBuildTable.csvAt"
+        },
+        {
+          "key": "place",
+          "label": "{{analytics.reports.visitors.col_place}}",
+          "format": "ogAnalyticsVisitorsBuildTable.place",
+          "group": "visitor",
+          "csv": "ogAnalyticsVisitorsBuildTable.csvPlace"
+        },
+        {
+          "key": "language",
+          "label": "{{analytics.reports.visitors.col_language}}",
+          "format": "ogAnalyticsVisitorsBuildTable.language",
+          "group": "visitor",
+          "hidden": true,
+          "csv": "ogAnalyticsVisitorsBuildTable.csvLanguage"
+        },
+        {
+          "key": "logged",
+          "label": "{{analytics.reports.visitors.col_logged}}",
+          "format": "ogAnalyticsVisitorsBuildTable.logged",
+          "group": "visitor",
+          "hidden": true,
+          "csv": "ogAnalyticsVisitorsBuildTable.csvLogged"
+        },
+        {
+          "key": "device",
+          "label": "{{analytics.reports.visitors.col_device}}",
+          "format": "ogAnalyticsVisitorsBuildTable.device",
+          "group": "tech",
+          "csv": "ogAnalyticsVisitorsBuildTable.csvDevice"
+        },
+        {
+          "key": "browser",
+          "label": "{{analytics.reports.visitors.col_browser}}",
+          "format": "ogAnalyticsVisitorsBuildTable.browser",
+          "group": "tech",
+          "hidden": true
+        },
+        {
+          "key": "os",
+          "label": "{{analytics.reports.visitors.col_os}}",
+          "format": "ogAnalyticsVisitorsBuildTable.os",
+          "group": "tech",
+          "hidden": true
+        },
+        {
+          "key": "screen",
+          "label": "{{analytics.reports.visitors.col_screen}}",
+          "format": "ogAnalyticsVisitorsBuildTable.screen",
+          "group": "tech",
+          "hidden": true,
+          "align": "right",
+          "csv": "ogAnalyticsVisitorsBuildTable.csvScreen"
+        },
+        {
+          "key": "source",
+          "label": "{{analytics.reports.visitors.col_source}}",
+          "format": "ogAnalyticsVisitorsBuildTable.source",
+          "group": "origin",
+          "csv": "ogAnalyticsVisitorsBuildTable.csvSource"
+        },
+        {
+          "key": "referrer",
+          "label": "{{analytics.reports.visitors.col_referrer}}",
+          "format": "ogAnalyticsVisitorsBuildTable.text",
+          "group": "origin",
+          "hidden": true,
+          "csv": "ogAnalyticsVisitorsBuildTable.csvText"
+        },
+        {
+          "key": "utm_campaign",
+          "label": "{{analytics.reports.visitors.col_utm_campaign}}",
+          "format": "ogAnalyticsVisitorsBuildTable.text",
+          "group": "origin",
+          "hidden": true,
+          "csv": "ogAnalyticsVisitorsBuildTable.csvText"
+        },
+        {
+          "key": "utm_medium",
+          "label": "{{analytics.reports.visitors.col_utm_medium}}",
+          "format": "ogAnalyticsVisitorsBuildTable.text",
+          "group": "origin",
+          "hidden": true,
+          "csv": "ogAnalyticsVisitorsBuildTable.csvText"
+        },
+        {
+          "key": "pages",
+          "label": "{{analytics.reports.visitors.col_pages}}",
+          "align": "right",
+          "sortable": true,
+          "group": "visit"
+        },
+        {
+          "key": "duration",
+          "label": "{{analytics.reports.visitors.col_duration}}",
+          "align": "right",
+          "format": "ogAnalyticsVisitorsBuildTable.duration",
+          "sortable": true,
+          "group": "visit",
+          "csv": "ogAnalyticsVisitorsBuildTable.csvDuration"
+        },
+        {
+          "key": "entry",
+          "label": "{{analytics.reports.visitors.col_entry}}",
+          "format": "ogAnalyticsVisitorsBuildTable.page",
+          "group": "visit",
+          "hidden": true,
+          "csv": "ogAnalyticsVisitorsBuildTable.csvPage"
+        },
+        {
+          "key": "exit",
+          "label": "{{analytics.reports.visitors.col_exit}}",
+          "format": "ogAnalyticsVisitorsBuildTable.page",
+          "group": "visit",
+          "hidden": true,
+          "csv": "ogAnalyticsVisitorsBuildTable.csvPage"
+        },
+        {
+          "key": "kind",
+          "label": "{{analytics.reports.visitors.col_kind}}",
+          "format": "ogAnalyticsVisitorsBuildTable.kind",
+          "group": "visit",
+          "csv": "ogAnalyticsVisitorsBuildTable.csvKind"
+        }
+      ],
+      "paginate": {
+        "mode": "api",
+        "size": 15
+      },
+      "columnPicker": {
+        "button": "[data-cols=\"visitors-build-table\"]",
+        "groups": [
+          {
+            "id": "visit",
+            "label": "{{analytics.reports.cols_visit}}"
+          },
+          {
+            "id": "origin",
+            "label": "{{analytics.reports.cols_origin}}"
+          },
+          {
+            "id": "visitor",
+            "label": "{{analytics.reports.cols_visitor}}"
+          },
+          {
+            "id": "tech",
+            "label": "{{analytics.reports.cols_tech}}"
+          }
+        ]
+      },
+      "export": {
+        "button": "[data-export=\"visitors-build-table\"]",
+        "name": "visitors",
+        "load": "ogAnalyticsVisitorsBuildTable.exportRows",
+        "max": 5000,
+        "pick": [
+          "place",
+          "device",
+          "source",
+          "pages",
+          "duration"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+.og-badge {
+  --_c: var(--og-ink);
+  display: inline-block;
+  padding: var(--og-2) var(--og-space-sm);
+  font-size: .8em; font-weight: 600; line-height: 1.5;
+  border-radius: var(--og-badge-radius);
+  background: color-mix(in oklch, var(--_c) 14%, var(--og-base));
+  color: color-mix(in oklch, var(--_c) 70%, var(--og-ink));
+}
+.og-badge-success { --_c: var(--og-success); }
+.og-badge-warning { --_c: var(--og-warning); }
+.og-badge-error   { --_c: var(--og-error); }
+.og-badge-info    { --_c: var(--og-info); }
